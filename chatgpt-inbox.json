@@ -402,6 +402,15 @@
       "videoTitle": "Halloween in NYC",
       "next": "Saturday Nov 28: target finishing visual polish, timestamp continuity, privacy/censorship, audio mix, color/captions and V1 Gemini review with necessary revisions. Sunday Nov 29: dedicated title/thumbnail packaging, contingent on edit readiness.",
       "note": "2026-11-27 — User intends to finish remaining edit Saturday Nov 28 and dedicate Sunday Nov 29 to packaging. Proposed flexible Saturday blocks: visual polish and timestamp continuity 30–45 min; privacy/censorship 45–60 min; audio 30–45 min; color/captions 30–45 min; export privacy verification, Gemini V1 critique and necessary revisions 45–60 min. Total estimate 3–4¼ hours, may take longer for face masking or revisions. Sunday packaging estimate 2–3+ hours. Final export, privacy verification, YouTube copyright checks and publication remain pending; confirmed publication window Nov 30–Dec 6 unchanged. Reusable graphics library deferred until edit finalized, not publication prerequisite. No new completion or automated reminder."
+    },
+    {
+      "id": "halloween-visual-polish-complete-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "completedStages": [
+        4
+      ],
+      "next": "Final audio mix in Premiere, then color grading/captions, exported V1 privacy check and Gemini creative review, necessary revisions, packaging and final export/publication.",
+      "note": "2026-11-28 — User explicitly confirms remaining comedic edits and location graphics, timestamp order/rotation verification, and face/work-related censorship are done. Mark stage 4 comedic edits and visual polish complete. Timeline censorship pass complete; exported-file privacy verification before external Gemini review and again before publication remains required. User begins audio mixing next; stage 5 not complete. Audio workflow: dialogue/VO consistency first, music ducking and balance, SFX and transitions, master clipping/loudness check. Preserve color/captions, cold-viewer and out-of-order comprehension review, Gemini V1 critique, packaging target Sunday Nov 29 (flexible), publication Nov 30–Dec 6, and deferred graphics library."
     }
   ]
 }
