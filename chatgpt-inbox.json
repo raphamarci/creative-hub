@@ -487,6 +487,12 @@
       "videoTitle": "Halloween in NYC",
       "next": "Balance music and SFX together against the finished dialogue/VO; check transitions and master levels, then color/captions and V1 review.",
       "note": "2026-11-28 — User confirms main dialogue and voiceover levels are good. Dialogue/VO mixing subtask complete. Music and SFX balance, transitions and final master check remain pending; do not mark stage 5 complete yet."
+    },
+    {
+      "id": "halloween-audio-mostly-ready-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "next": "Color correction and grading, then captions. During final playback verify audio balance, transitions, clipping and overall loudness; perform exported privacy check before Gemini V1 review.",
+      "note": "2026-11-28 18:34 local — User reports audio is mostly okay and is moving to color. Dialogue/VO previously confirmed good; audio mix substantially ready, but final audio verification remains pending. Do not mark stage 5 fully complete based on qualified status. Color is active; captions pending. Preserve all other review, packaging and publication tasks."
     }
   ]
 }
