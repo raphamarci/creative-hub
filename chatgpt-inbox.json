@@ -481,6 +481,12 @@
       ],
       "next": "Final audio mix in Premiere, then color grading/captions, exported V1 privacy check and Gemini creative review, necessary revisions, packaging and final export/publication.",
       "note": "2026-11-28 — User explicitly confirms remaining comedic edits and location graphics, timestamp order/rotation verification, and face/work-related censorship are done. Mark stage 4 comedic edits and visual polish complete. Timeline censorship pass complete; exported-file privacy verification before external Gemini review and again before publication remains required. User begins audio mixing next; stage 5 not complete. Audio workflow: dialogue/VO consistency first, music ducking and balance, SFX and transitions, master clipping/loudness check. Preserve color/captions, cold-viewer and out-of-order comprehension review, Gemini V1 critique, packaging target Sunday Nov 29 (flexible), publication Nov 30–Dec 6, and deferred graphics library."
+    },
+    {
+      "id": "halloween-dialogue-vo-mix-complete-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "next": "Balance music and SFX together against the finished dialogue/VO; check transitions and master levels, then color/captions and V1 review.",
+      "note": "2026-11-28 — User confirms main dialogue and voiceover levels are good. Dialogue/VO mixing subtask complete. Music and SFX balance, transitions and final master check remain pending; do not mark stage 5 complete yet."
     }
   ]
 }
