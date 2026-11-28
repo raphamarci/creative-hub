@@ -318,6 +318,62 @@
         "notes": "User proposed 2026-11-28 during audio mixing. Strong candidate for Halloween in NYC, not final selection. Curiosity through contrast between workday and Halloween night; deadpan self-deprecating tone. Ensure footage delivers comedic contrast without implying actual misconduct or exposing confidential work. Compare against late-upload concepts during Sunday packaging. Related brainstorm variants: hopefully my boss doesn't see this; please don't send this to my boss; this is why i keep my work and personal life separate; this is not going on my linkedin."
       },
       "images": []
+    },
+    {
+      "id": "packaging-halloween-employer-variant-1",
+      "collection": "packaging",
+      "entry": {
+        "title": "hopefully my boss doesn't see this",
+        "thumbnail": "Candid Halloween night-out image contrasting with professional daytime life.",
+        "format": "Professional vs personal life / self-aware confession",
+        "feasibility": "Easy",
+        "category": "Halloween",
+        "status": "Shortlisted",
+        "notes": "User approved these variations on 2026-11-28. Candidate for Halloween in NYC; compare with original employer title and late-upload concepts. No final title selected."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-halloween-employer-variant-2",
+      "collection": "packaging",
+      "entry": {
+        "title": "please don't send this to my boss",
+        "thumbnail": "Candid Halloween night-out image contrasting with professional daytime life.",
+        "format": "Professional vs personal life / self-aware confession",
+        "feasibility": "Easy",
+        "category": "Halloween",
+        "status": "Shortlisted",
+        "notes": "User approved these variations on 2026-11-28. Candidate for Halloween in NYC; compare with original employer title and late-upload concepts. No final title selected."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-halloween-employer-variant-3",
+      "collection": "packaging",
+      "entry": {
+        "title": "this is why i keep my work and personal life separate",
+        "thumbnail": "Candid Halloween night-out image contrasting with professional daytime life.",
+        "format": "Professional vs personal life / self-aware confession",
+        "feasibility": "Easy",
+        "category": "Halloween",
+        "status": "Shortlisted",
+        "notes": "User approved these variations on 2026-11-28. Candidate for Halloween in NYC; compare with original employer title and late-upload concepts. No final title selected."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-halloween-employer-variant-4",
+      "collection": "packaging",
+      "entry": {
+        "title": "this is not going on my linkedin",
+        "thumbnail": "Candid Halloween night-out image contrasting with professional daytime life.",
+        "format": "Professional vs personal life / self-aware confession",
+        "feasibility": "Easy",
+        "category": "Halloween",
+        "status": "Shortlisted",
+        "notes": "User approved these variations on 2026-11-28. Candidate for Halloween in NYC; compare with original employer title and late-upload concepts. No final title selected."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
