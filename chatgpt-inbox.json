@@ -569,6 +569,13 @@
       "runtime": "4:25",
       "next": "V2 creative edit ready according to Gemini publication-readiness review; no essential creative fixes identified. Proceed to title/thumbnail packaging Sunday Nov 29. Final export full playback/privacy/audio verification, upload copyright checks and publication Nov 30–Dec 6 remain pending.",
       "note": "2026-11-28 — Gemini V2 review received: runtime approximately 4:25 (21s shorter than V1 4:46). Commute 02:27–02:39 tightened to ~12s, on-screen 'oh btw it's Halloween' before pregame; engagement joke removed; club VO 03:55–04:08 establishes two hours left and pays off with pizza, DJ attention caption 04:02 clarifies phone clip. Reviewer reports no essential editing fixes and ready to publish. Optional remaining rough edges: dark rooftop 03:28–03:33 and Halloween text not spoken until 03:41, with audible costume introductions 02:50 sufficient context. Recommendation: lock V2 creative edit, leave rooftop and Halloween caption as-is, preserve quiet ending. Reviewer used full audio/transcript and frames sampled ~3s; not independent verification of actual video, frame-accurate cuts, privacy or final export. User shared review, not explicit confirmation of final lock or completed export. No additional workflow stages marked complete."
+    },
+    {
+      "id": "halloween-v2-locked-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "runtime": "4:25",
+      "next": "Sunday Nov 29: title and thumbnail packaging only; develop and compare the three shortlisted Gemini packages. V2 creative edit locked. Final export/playback/privacy/audio/copyright checks and publication Nov 30–Dec 6 pending.",
+      "note": "2026-11-28 — User explicitly confirms done editing for today and packaging tomorrow. V2 creative edit locked following Gemini review with no essential fixes. No further creative revisions planned. Runtime approximately 4:25 per review. Packaging, final review/export and publication stages remain open. No automation created."
     }
   ]
 }
