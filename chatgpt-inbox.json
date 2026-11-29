@@ -521,6 +521,12 @@
       "videoTitle": "Halloween in NYC",
       "next": "Begin packaging while V1 review copy exports. Compare employer contrast and self-aware late-upload directions; watch full exported file and verify privacy before Gemini upload, then address necessary revisions and finalize packaging.",
       "note": "2026-11-28 — User reports starting packaging while 720p V1 review export (~370 MB estimated, 4:46) is in progress. Packaging now active alongside pending V1 review, rather than waiting until Sunday. No title/thumbnail selected or packaging completion confirmed. Export completion, privacy verification, Gemini review, final review and publication remain pending."
+    },
+    {
+      "id": "halloween-gemini-v1-review-received-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "next": "Compare shortlisted titles against Gemini's seven timestamped thumbnail candidates; inspect source frames and privacy. Review proposed V1 revisions, especially nighttime editorial voice and pacing, before final export. No packaging or revision decisions locked.",
+      "note": "2026-11-28 — User shared Gemini V1 critique of 4:46 export. Review received; Gemini reports full audio/transcript and visual sampling approximately every 3 seconds, not frame-accurate. Core strengths: dry/cozy/chaotic tone, low-stakes companionship, work-to-night contrast, daytime comedic voice, timeline graphics, quiet ending. Main proposed revisions (not yet approved/completed): review 02:31–02:51 commute for trimming; 03:41–04:28 nighttime footage for readability, shorter selection and narrator bridge; introduce Halloween context earlier if needed; review typography for intentional consistency without eliminating distinct comedic/navigational styles. Episode-number card optional, not required. Preserve ending and daytime rhythm. Gemini thumbnail candidates ranked: 01:55 taste-test reaction, 01:52 plate presentation, 03:01 costume trio, 00:15 keyboard stare, 00:09 mug, 03:16 vitamins at pregame, 00:51 frozen chicken/scissors. Inspect adjacent original frames, protect others' privacy. Follow-up prompt compares seven existing shortlisted titles against these frames, including possible work/night split. No final title or thumbnail chosen. Gemini critique not independently verified by ChatGPT. Exported-file privacy check not explicitly confirmed; final review and publication pending."
     }
   ]
 }
