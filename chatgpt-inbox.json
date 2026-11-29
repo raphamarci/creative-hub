@@ -544,6 +544,12 @@
       ],
       "next": "Develop the three shortlisted packaging directions and review Gemini's proposed edit revisions. Finalize title and thumbnail, address necessary revisions, then export and verify privacy/audio/playback and copyright before publishing Nov 30–Dec 6.",
       "note": "2026-11-28 — Added reusable AI Prompts tab with the full original Gemini edit/thumbnail-discovery prompt and latest 14-title packaging follow-up. Two new stable workflow stages: 12 AI edit review + thumbnail discovery, 13 AI packaging review. Both reviews received for Halloween, so mark these two review stages complete; revisions, packaging selection, final export/review and publication remain pending. Previous checklist IDs and progress preserved. Prompt working copies can be adapted for future episodes; originals preserved."
+    },
+    {
+      "id": "halloween-packaging-sunday-2026-11-29",
+      "videoTitle": "Halloween in NYC",
+      "next": "Sunday Nov 29: develop packaging while fresh. Compare free-will, LinkedIn and anti-aspirational concepts using Gemini's frame candidates. Review Gemini's edit feedback and decide necessary revisions; final packaging, export/privacy/audio/copyright review and publication remain pending.",
+      "note": "2026-11-28 evening — User plans to work on packaging tomorrow (Sunday Nov 29) while fresh and explicitly wants to consider Gemini's edit feedback. No exact time or final packaging choice set. Creative tone discussion: Gemini describes dry, chaotic, cozy; grounded, self-deprecating, observant, warm with friends; natural rather than performative. This aligns with intended personality-driven, relatable, anti-aspirational diary identity. Treat audience fit as a qualitative hypothesis, not measured audience response. Both AI reviews complete; necessary revisions not yet decided or completed. Preserve previous progress and Nov 30–Dec 6 publication window."
     }
   ]
 }
