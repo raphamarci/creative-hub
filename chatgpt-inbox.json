@@ -499,6 +499,16 @@
       "videoTitle": "Halloween in NYC",
       "next": "Finish color correction/grading using a LUT or managed conversion, Auto Color and scene-grouped adjustments. Captions already done. Then full playback including final audio verification and exported privacy check before Gemini V1 review.",
       "note": "2026-11-28 — User explicitly confirms captions are done; no further caption creation needed. Color grading remains in progress; stage 6 combines color and captions and is not yet complete. Audio mostly okay, final verification pending. Suggested efficient color workflow: appropriate log conversion only once, Lumetri Auto Color per representative clip, adjust intensity and manual exposure/white balance/saturation, copy grade to similar lighting groups, correct outliers. Preserve night/party atmosphere. No additional full stage completed."
+    },
+    {
+      "id": "halloween-main-edit-complete-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "completedStages": [
+        5,
+        6
+      ],
+      "next": "Export V1, watch full exported file and verify privacy/audio/graphics, then Gemini creative-direction critique and necessary revisions. Sunday Nov 29 packaging target; final export and publication Nov 30–Dec 6.",
+      "note": "2026-11-28 — User confirms color done and audio seems good. Captions previously confirmed complete. Treat audio mix and color/captions production stages as complete for V1; final audio and privacy verification remain mandatory review checkpoints. Main edit ready for review, not yet final approved export. V1 review: watch entire export, verify anonymization/masks and confidential work content, audio/clipping, accidental black frames, graphics, then Gemini critique against NYC Diary creative direction including cold-viewer comprehension and standalone/out-of-order episode test. Make necessary revisions; packaging Sunday Nov 29 flexible target. Final export, repeat privacy verification, copyright checks and publication Nov 30–Dec 6 pending. Reusable graphics library deferred. No review or publication completion claimed."
     }
   ]
 }
