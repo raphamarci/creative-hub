@@ -515,6 +515,12 @@
       "videoTitle": "Halloween in NYC",
       "runtime": "4:46",
       "note": "2026-11-28 — User reports current V1 runtime 4:46, replacing previous 5:10. Preparing review export; estimated 728 MB, not confirmed exported. Recommended 1080p H.264 VBR 1 pass 8 Mbps target, 10 Mbps max, AAC 192 kbps (~293 MB). Export privacy/playback check and Gemini review still pending."
+    },
+    {
+      "id": "halloween-packaging-started-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "next": "Begin packaging while V1 review copy exports. Compare employer contrast and self-aware late-upload directions; watch full exported file and verify privacy before Gemini upload, then address necessary revisions and finalize packaging.",
+      "note": "2026-11-28 — User reports starting packaging while 720p V1 review export (~370 MB estimated, 4:46) is in progress. Packaging now active alongside pending V1 review, rather than waiting until Sunday. No title/thumbnail selected or packaging completion confirmed. Export completion, privacy verification, Gemini review, final review and publication remain pending."
     }
   ]
 }
