@@ -509,6 +509,12 @@
       ],
       "next": "Export V1, watch full exported file and verify privacy/audio/graphics, then Gemini creative-direction critique and necessary revisions. Sunday Nov 29 packaging target; final export and publication Nov 30–Dec 6.",
       "note": "2026-11-28 — User confirms color done and audio seems good. Captions previously confirmed complete. Treat audio mix and color/captions production stages as complete for V1; final audio and privacy verification remain mandatory review checkpoints. Main edit ready for review, not yet final approved export. V1 review: watch entire export, verify anonymization/masks and confidential work content, audio/clipping, accidental black frames, graphics, then Gemini critique against NYC Diary creative direction including cold-viewer comprehension and standalone/out-of-order episode test. Make necessary revisions; packaging Sunday Nov 29 flexible target. Final export, repeat privacy verification, copyright checks and publication Nov 30–Dec 6 pending. Reusable graphics library deferred. No review or publication completion claimed."
+    },
+    {
+      "id": "halloween-v1-runtime-2026-11-28",
+      "videoTitle": "Halloween in NYC",
+      "runtime": "4:46",
+      "note": "2026-11-28 — User reports current V1 runtime 4:46, replacing previous 5:10. Preparing review export; estimated 728 MB, not confirmed exported. Recommended 1080p H.264 VBR 1 pass 8 Mbps target, 10 Mbps max, AAC 192 kbps (~293 MB). Export privacy/playback check and Gemini review still pending."
     }
   ]
 }
