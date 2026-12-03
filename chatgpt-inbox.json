@@ -388,6 +388,76 @@
         "notes": "User approved Dec 1, 2026 as a flexible, evergreen title option for future diary footage, not tied to a channel launch or specific episode. Inspired by a conversational YouTube comment. Use when the footage supports the dry, self-deprecating premise."
       },
       "images": []
+    },
+    {
+      "id": "video-footage-2026-11-06",
+      "collection": "videos",
+      "entry": {
+        "title": "2026-11-06 — Gym + full workday",
+        "status": "Footage available",
+        "priority": "Later",
+        "feasibility": "Easy",
+        "footage": "Some",
+        "packaging": "",
+        "notes": "Filmed 2026-11-06. Gym and a full workday; most mundane day-in-the-life. User expects decent footage; unreviewed. Editing feasibility is provisional. Episode number and edit order not locked."
+      },
+      "images": []
+    },
+    {
+      "id": "video-footage-2026-11-15",
+      "collection": "videos",
+      "entry": {
+        "title": "2026-11-15 — NC wedding road trip",
+        "status": "Footage available",
+        "priority": "Later",
+        "feasibility": "Moderate",
+        "footage": "Some",
+        "packaging": "",
+        "notes": "Filmed 2026-11-15. Weekend in the life: canceled flights led to driving from New Jersey to North Carolina for a wedding. Strong inherent story; footage quality unconfirmed. Editing feasibility is provisional. Episode number and edit order not locked."
+      },
+      "images": []
+    },
+    {
+      "id": "video-footage-2026-11-21",
+      "collection": "videos",
+      "entry": {
+        "title": "2026-11-21 — Rot day 1 — Saturday off",
+        "status": "Footage available",
+        "priority": "Later",
+        "feasibility": "Easy",
+        "footage": "Some",
+        "packaging": "",
+        "notes": "Filmed 2026-11-21. Gym, movies, Central Park, Trader Joe's, more movies. Quintessential Saturday off rather than an actual rot day. Editing feasibility is provisional. Episode number and edit order not locked."
+      },
+      "images": []
+    },
+    {
+      "id": "video-footage-2026-11-22",
+      "collection": "videos",
+      "entry": {
+        "title": "2026-11-22 — Rot day 2 — Sunday",
+        "status": "Footage available",
+        "priority": "Later",
+        "feasibility": "Easy",
+        "footage": "Some",
+        "packaging": "",
+        "notes": "Filmed 2026-11-22. More of a rot day: breakfast turned out terrible, possibly watched a movie, did some work and met a friend. Confirm details during footage review. Editing feasibility is provisional. Episode number and edit order not locked."
+      },
+      "images": []
+    },
+    {
+      "id": "video-footage-2026-11-26",
+      "collection": "videos",
+      "entry": {
+        "title": "2026-11-26 — Thanksgiving",
+        "status": "Footage available",
+        "priority": "Later",
+        "feasibility": "Moderate",
+        "footage": "Some",
+        "packaging": "",
+        "notes": "Filmed 2026-11-26. Chill day: gym, breakfast, work, outdoor travel footage to brother's place, food payoff at end. Editing feasibility is provisional. Episode number and edit order not locked."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
