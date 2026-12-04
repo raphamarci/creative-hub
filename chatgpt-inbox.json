@@ -466,9 +466,11 @@
         "title": "Wii Sports Club: Ass - wait what?!",
         "category": "Packaging / absurdist humor",
         "url": "",
-        "notes": "Reference from Cedrik LPle, shared 2026-12-04. Screenshot shows 126K views and 0:37 runtime. Thumbnail: calm golf-course background, golden celebratory laurel wreath framing the single word 'Ass' in gold. The mismatch between prestigious achievement graphics and an insulting, unexpected word creates the joke instantly. Reusable principle: deadpan game achievement UI + underwhelming or absurd everyday outcome; minimal text and strong visual contrast. Reference screenshot not attached to GitHub entry; source URL not supplied."
+        "notes": "Reference from Cedrik LPle, shared 2026-12-04. Screenshot shows 126K views and 0:37 runtime. Thumbnail: calm golf-course background, golden celebratory laurel wreath framing the single word 'Ass' in gold. The mismatch between prestigious achievement graphics and an insulting, unexpected word creates the joke instantly. Reusable principle: deadpan game achievement UI + underwhelming or absurd everyday outcome; minimal text and strong visual contrast. Compressed reference screenshot attached; source URL not supplied."
       },
-      "images": []
+      "images": [
+        "assets/references/9bdd6e7456d665edd58032c0b8283a2602957a5ae92b98aef394c681582aabd4.webp"
+      ]
     }
   ],
   "workflowUpdates": [
