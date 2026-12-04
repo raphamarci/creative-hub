@@ -723,6 +723,13 @@
       "status": "Editing",
       "next": "Import November 6 footage into Premiere Pro; resolve import slowdown before assembling clips on the timeline.",
       "note": "2026-12-03 evening — User started Video 002/100 (gym and full workday). Premiere import is struggling; assembly has not started. User explicitly requests this episode become the selected Current Workflow. No stages newly completed. Preserve Video 001 history and post-upload review."
+    },
+    {
+      "id": "workday-002-ai-workflow-experiment-2026-12-03",
+      "videoTitle": "2026-11-06 — Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "next": "Reopen Premiere, check outstanding import/background processing, then experiment with AI-assisted footage review and assembly before building the rough cut.",
+      "note": "2026-12-03 — User wants to experiment with AI workflows during the next editing session to accelerate production of Video 002. Prioritize footage review, transcription/visual search, timestamped selects and assembly; retain human creative judgment. Premiere background analysis and audio preparation were still underway at end of session. No newly completed stages or automation."
     }
   ]
 }
