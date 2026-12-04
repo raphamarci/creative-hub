@@ -574,7 +574,14 @@ async function hubCheckInbox(){
      if(!i||typeof i.id!=='string'||!/^[a-zA-Z0-9._-]{1,100}$/.test(i.id))continue;
      const k=i.collection;
      if(!Object.hasOwn(schema,k)||!Array.isArray(data[k])||hidden.has(i.id)||!i.entry||typeof i.entry!=='object')continue;
-     if(data[k].some(row=>row.inboxId===i.id))continue;
+     const existing=data[k].find(row=>row.inboxId===i.id);
+     if(existing){
+       const incoming=Array.isArray(i.images)?i.images.filter(p=>typeof p==='string'&&/^assets\/references\/[a-f0-9]{64}\.(webp|png|jpg|gif)$/.test(p)):[];
+       const seen=Array.isArray(existing.inboxImagesApplied)?existing.inboxImagesApplied:[];
+       const fresh=incoming.filter(p=>!seen.includes(p));
+       if(fresh.length){existing.images=[...new Set([...(Array.isArray(existing.images)?existing.images:[]),...fresh])].slice(0,20);existing.inboxImagesApplied=[...new Set([...seen,...fresh])];linked++}
+       continue;
+     }
      const title=String(i.entry.title||'').trim();
      if(!title)continue;
      const sourceUrl=k==='music'?hubMusicSafeUrl(i.entry.url):String(i.entry.url||'');
@@ -586,6 +593,7 @@ async function hubCheckInbox(){
      entry.title=title.slice(0,1000);
      if(k==='music'){entry.url=sourceUrl||'';entry.source=hubMusicSource(entry.url);entry.usage=entry.usage==='Used'?'Used':'Not used';if(entry.usage!=='Used')entry.usedIn=''}
      if(Array.isArray(i.images))entry.images=i.images.filter(p=>typeof p==='string'&&/^assets\/references\/[a-f0-9]{64}\.(webp|png|jpg|gif)$/.test(p)).slice(0,20);
+     entry.inboxImagesApplied=Array.isArray(entry.images)?[...entry.images]:[];
      entry.inboxId=i.id;
      entry.id=Math.max(0,...data[k].map(row=>Number(row.id)||0))+1;
      data[k].unshift(entry);
