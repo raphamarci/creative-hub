@@ -390,7 +390,7 @@ function hubApplyWorkflowUpdates(feed){
  if(!Array.isArray(feed.workflowUpdates))return changed;
  for(const u of feed.workflowUpdates){
    if(!u||typeof u.id!=='string'||!/^[a-zA-Z0-9._-]{1,100}$/.test(u.id)||typeof u.videoTitle!=='string')continue;
-   const v=data.videos.find(v=>String(v.title||'').trim().toLowerCase()===u.videoTitle.trim().toLowerCase());
+   const v=(typeof u.videoInboxId==='string'&&data.videos.find(v=>v.inboxId===u.videoInboxId))||data.videos.find(v=>String(v.title||'').trim().toLowerCase()===u.videoTitle.trim().toLowerCase());
    if(!v)continue;
    data.workflow??={};data.workflow.projects??={};
    const id=String(v.id),w=data.workflow.projects[id]??={done:[],notes:'',next:'',updated:''};
@@ -412,7 +412,9 @@ function hubApplyWorkflowUpdates(feed){
    }
    if(u.status==='Editing'&&['Idea','Footage available','Ready','Editing'].includes(v.status))v.status='Editing';
    if(u.status==='Scheduled'&&['Idea','Footage available','Ready','Editing','Scheduled'].includes(v.status)){v.status='Scheduled';w.scheduledStatusMigrated=true;}
-   // Never change the selected active video or discard any pre-existing checked steps.
+   // Switch active workflow only when explicitly requested in a new inbox update.
+   if(u.activate===true&&!['Scheduled','Published','Archived'].includes(v.status)){data.workflow.currentId=id;v.priority='Now';}
+   // Preserve all pre-existing checked steps.
    w.appliedChatUpdates=[...applied,u.id];changed++;
    if(/halloween in nyc/i.test(v.title)){
      for(const t of data.tasks||[])if(t.title==='Review Halloween footage'||t.title==='Build rough cut')t.done=true;
