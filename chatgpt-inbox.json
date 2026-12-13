@@ -743,6 +743,12 @@
       "videoInboxId": "video-footage-2026-11-06",
       "next": "Reopen Premiere, check outstanding import/background processing, then experiment with AI-assisted footage review and assembly before building the rough cut.",
       "note": "2026-12-03 — User wants to experiment with AI workflows during the next editing session to accelerate production of Video 002. Prioritize footage review, transcription/visual search, timestamped selects and assembly; retain human creative judgment. Premiere background analysis and audio preparation were still underway at end of session. No newly completed stages or automation."
+    },
+    {
+      "id": "workday-002-progression-2026-12-13",
+      "videoTitle": "2026-11-06 — Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "note": "2026-12-13 — Current video progression reported by user: wake-up routine → gym → washing face → coffee. Partial progression only; no additional stages confirmed complete."
     }
   ]
 }
