@@ -471,6 +471,118 @@
       "images": [
         "assets/references/9bdd6e7456d665edd58032c0b8283a2602957a5ae92b98aef394c681582aabd4.webp"
       ]
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-1",
+      "collection": "packaging",
+      "entry": {
+        "title": "how i stay sane in an apartment smaller than your closet",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Humor + curiosity",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-2",
+      "collection": "packaging",
+      "entry": {
+        "title": "how i make life fun in a ridiculously small nyc apartment",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Personality",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-3",
+      "collection": "packaging",
+      "entry": {
+        "title": "a very uneventful day in my tiny nyc apartment",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Deadpan humor",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-4",
+      "collection": "packaging",
+      "entry": {
+        "title": "my entire life happens in one room",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Intrigue",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-5",
+      "collection": "packaging",
+      "entry": {
+        "title": "how i don't lose my mind working from a tiny nyc apartment",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Relatability",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-6",
+      "collection": "packaging",
+      "entry": {
+        "title": "5am to 9pm in my tiny nyc apartment",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Day-in-the-life",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Verify actual hours before using."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-7",
+      "collection": "packaging",
+      "entry": {
+        "title": "unfortunately this is what my life looks like at 30",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Self-deprecating humor",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-workday-002-2026-12-13-8",
+      "collection": "packaging",
+      "entry": {
+        "title": "romanticizing my aggressively uneventful life",
+        "thumbnail": "Candidate frame from actual Video 002 apartment footage; not selected.",
+        "format": "Lifestyle irony",
+        "feasibility": "Easy",
+        "category": "Video 002 — Everyday life",
+        "status": "Shortlisted",
+        "notes": "Possible title for Video 002, not final. Use only if supported by footage."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
@@ -762,6 +874,14 @@
       "videoInboxId": "video-footage-2026-11-06",
       "next": "Review thumbnail frames and choose working packaging around the tiny NYC apartment / staying sane during an ordinary workday, then refine the edit and end naturally at dinner.",
       "note": "2026-12-13 — Updated progression: wake-up routine → gym → washing face → coffee → more work → eggs → Zoom meeting → washing dishes/yapping → post-work cleaning makeup brushes → sheets → putting dishes away → dinner. User notes no clean ending and mostly apartment footage. Packaging directions under consideration: 5AM–9PM day-in-the-life (verify actual hours); staying sane in a tiny apartment; making life fun in an apartment smaller than your closet. Exact square footage unknown; do not invent. Suggested working title: 'how i stay sane in an apartment smaller than your closet'; not approved as final. Dinner as natural endpoint, potentially timestamp and cut to black. No stages marked complete."
+    },
+    {
+      "id": "workday-002-editing-checkpoint-2026-12-13",
+      "videoTitle": "2026-11-06 — Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "status": "Editing",
+      "next": "Export timestamped transcript of current 20-minute sequence; analyze dialogue with ChatGPT, then trim using Premiere Text-Based Editing. Review thumbnail candidates and select working packaging before finalizing rough cut.",
+      "note": "2026-12-13 — Editing session finished. User confirms all footage on timeline and initial trimming started; approximately 20 minutes remain. Eight possible titles shortlisted in Packaging Library; none finalized. Transcript-assisted editing planned next. No completed editing stages inferred."
     }
   ]
 }
