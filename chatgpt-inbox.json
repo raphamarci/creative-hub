@@ -882,6 +882,13 @@
       "status": "Editing",
       "next": "Export timestamped transcript of current 20-minute sequence; analyze dialogue with ChatGPT, then trim using Premiere Text-Based Editing. Review thumbnail candidates and select working packaging before finalizing rough cut.",
       "note": "2026-12-13 — Editing session finished. User confirms all footage on timeline and initial trimming started; approximately 20 minutes remain. Eight possible titles shortlisted in Packaging Library; none finalized. Transcript-assisted editing planned next. No completed editing stages inferred."
+    },
+    {
+      "id": "workday-002-codex-experiment-2026-12-15",
+      "videoTitle": "2026-11-06 — Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "next": "Experiment with Codex-assisted video editing on a duplicate project: connect local workspace, test transcript/timestamp-driven rough assembly and editable Premiere sequence import; evaluate time savings.",
+      "note": "2026-12-15 — User explicitly changed next-session priority from manual transcript editing to connecting Codex to video editing, following recent HyperFrames discussion. Goal: automate editing mechanics to focus on ideas and packaging. Preserve existing approximately 20-minute timeline; test on duplicate. No integration or editing stages confirmed complete."
     }
   ]
 }
