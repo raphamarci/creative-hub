@@ -899,6 +899,13 @@
       "videoInboxId": "video-footage-2026-11-06",
       "next": "Experiment with Codex-assisted video editing on a duplicate project: connect local workspace, test transcript/timestamp-driven rough assembly and editable Premiere sequence import; evaluate time savings.",
       "note": "2026-12-15 — User explicitly changed next-session priority from manual transcript editing to connecting Codex to video editing, following recent HyperFrames discussion. Goal: automate editing mechanics to focus on ideas and packaging. Preserve existing approximately 20-minute timeline; test on duplicate. No integration or editing stages confirmed complete."
+    },
+    {
+      "id": "workday-002-plan-2026-12-15",
+      "videoTitle": "2026-11-06 — Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "next": "Wednesday Dec 16: finish Video 002 edit using Codex revision feedback, verify Premiere import and final cut. Thursday Dec 17 (tentative): focus on title and thumbnail packaging.",
+      "note": "2026-12-15 — Codex reportedly generated a 4:32 first cut in under nine minutes; user watched and liked the first pass. Plan: finish edit Wednesday Dec 16, then packaging likely Thursday Dec 17. Revision notes: color grade, correct opening flicker, time graphics, speed up work footage, replace identifiable apartment-window view with symbolic graphic, more intentional music/SFX and cut-ins/transitions. Packaging remains creator-owned. Premiere import and final edit not yet confirmed. No stages marked complete."
     }
   ]
 }
