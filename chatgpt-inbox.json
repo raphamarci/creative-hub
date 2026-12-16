@@ -593,6 +593,106 @@
         "notes": "Starting with Video 003: protect at least two hours each week for personal-channel ideation and packaging, separate from editing. Aim to spend more personal production time on strategy (ideas, research, title/thumbnail direction) than editing execution. Creator owns packaging; Codex handles editing using the creator-supplied package and episode brief. Suggested flexible two-hour split: 30 min outlier/inspiration research, 45 min original ideas, 45 min title and thumbnail development. No fixed day or reminder requested."
       },
       "images": []
+    },
+    {
+      "id": "editing-nc-roadtrip-72hour-countdown",
+      "collection": "editing",
+      "entry": {
+        "title": "North Carolina road trip — 72-hour countdown",
+        "category": "Recurring graphics / narrative motif",
+        "notes": "User concept Dec 16: three-day trip with friend, drove instead of flying. Use recurring hours-remaining timer (3 days = 72 hours) to convey limited time and making the most of life. Verify actual elapsed time from footage; avoid invented timestamps. Packaging and exact graphic treatment not finalized."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-nc-roadtrip-72hour-1",
+      "collection": "packaging",
+      "entry": {
+        "title": "we had 72 hours and made questionable decisions",
+        "thumbnail": "Candid road-trip footage, expressive reaction or countdown motif; frame not selected.",
+        "format": "Time constraint / ordinary adventure",
+        "feasibility": "Moderate",
+        "category": "North Carolina road trip",
+        "status": "Backlog",
+        "notes": "Suggested title, not approved. Confirm actual duration and events; emotional premise is making the most of limited time."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-nc-roadtrip-72hour-2",
+      "collection": "packaging",
+      "entry": {
+        "title": "72 hours of making the most of it",
+        "thumbnail": "Candid road-trip footage, expressive reaction or countdown motif; frame not selected.",
+        "format": "Time constraint / ordinary adventure",
+        "feasibility": "Moderate",
+        "category": "North Carolina road trip",
+        "status": "Backlog",
+        "notes": "Suggested title, not approved. Confirm actual duration and events; emotional premise is making the most of limited time."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-nc-roadtrip-72hour-3",
+      "collection": "packaging",
+      "entry": {
+        "title": "life is short so we drove to north carolina",
+        "thumbnail": "Candid road-trip footage, expressive reaction or countdown motif; frame not selected.",
+        "format": "Time constraint / ordinary adventure",
+        "feasibility": "Moderate",
+        "category": "North Carolina road trip",
+        "status": "Backlog",
+        "notes": "Suggested title, not approved. Confirm actual duration and events; emotional premise is making the most of limited time."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-nc-roadtrip-72hour-4",
+      "collection": "packaging",
+      "entry": {
+        "title": "how much life can you fit into 72 hours?",
+        "thumbnail": "Candid road-trip footage, expressive reaction or countdown motif; frame not selected.",
+        "format": "Time constraint / ordinary adventure",
+        "feasibility": "Moderate",
+        "category": "North Carolina road trip",
+        "status": "Backlog",
+        "notes": "Suggested title, not approved. Confirm actual duration and events; emotional premise is making the most of limited time."
+      },
+      "images": []
+    },
+    {
+      "id": "packaging-nc-roadtrip-72hour-5",
+      "collection": "packaging",
+      "entry": {
+        "title": "our flights got cancelled so we drove instead",
+        "thumbnail": "Candid road-trip footage, expressive reaction or countdown motif; frame not selected.",
+        "format": "Time constraint / ordinary adventure",
+        "feasibility": "Moderate",
+        "category": "North Carolina road trip",
+        "status": "Backlog",
+        "notes": "Suggested title, not approved. Confirm actual duration and events; emotional premise is making the most of limited time."
+      },
+      "images": []
+    },
+    {
+      "id": "editing-short-french-press-first-time-2026-12-16",
+      "collection": "editing",
+      "entry": {
+        "title": "Original short — First time using a French press",
+        "category": "Short-form idea / footage available",
+        "notes": "User filmed first-time French press use Dec 16. Candidate for a standalone short centered on personality and the experience of learning an ordinary task. Review actual footage before choosing angle. Not a numbered long-form episode."
+      },
+      "images": []
+    },
+    {
+      "id": "philosophy-short-form-strategy-2026-12-16",
+      "collection": "philosophy",
+      "entry": {
+        "title": "Short-form strategy — repurpose and original micro-stories",
+        "category": "Production cadence / format strategy",
+        "notes": "Starting next batch, experiment with shorts using automation. Target once stable: two long-form uploads and one or two shorts weekly. Two streams: extract funniest or strongest self-contained moments from long-form videos; original short ideas whose entire story fits under 2–3 minutes. Use Codex for reframing, captions and cuts where feasible. Keep shorts separate from 100-video long-form count; avoid duplicating production work. Target, not hard deadline. No reminders requested."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
@@ -906,6 +1006,12 @@
       "videoInboxId": "video-footage-2026-11-06",
       "next": "Wednesday Dec 16: finish Video 002 edit using Codex revision feedback, verify Premiere import and final cut. Thursday Dec 17 (tentative): focus on title and thumbnail packaging.",
       "note": "2026-12-15 — Codex reportedly generated a 4:32 first cut in under nine minutes; user watched and liked the first pass. Plan: finish edit Wednesday Dec 16, then packaging likely Thursday Dec 17. Revision notes: color grade, correct opening flicker, time graphics, speed up work footage, replace identifiable apartment-window view with symbolic graphic, more intentional music/SFX and cut-ins/transitions. Packaging remains creator-owned. Premiere import and final edit not yet confirmed. No stages marked complete."
+    },
+    {
+      "id": "nc-roadtrip-countdown-concept-2026-12-16",
+      "videoInboxId": "video-footage-2026-11-15",
+      "videoTitle": "2026-11-15 — NC wedding road trip",
+      "note": "2026-12-16 — User wants recurring 72-hour countdown motif for three-day trip with friend after driving instead of flying. Limited time and making the most of life are the emotional throughline. Verify actual timing; packaging directions saved as unapproved candidates. No editing stages completed."
     }
   ]
 }
