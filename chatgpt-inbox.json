@@ -1052,6 +1052,43 @@
       "videoInboxId": "video-footage-2026-11-15",
       "videoTitle": "2026-11-15 — NC wedding road trip",
       "note": "2026-12-16 — User wants recurring 72-hour countdown motif for three-day trip with friend after driving instead of flying. Limited time and making the most of life are the emotional throughline. Verify actual timing; packaging directions saved as unapproved candidates. No editing stages completed."
+    },
+    {
+      "id": "video-001-post-review-2026-12-21",
+      "videoId": 1,
+      "videoTitle": "this is what free will looks like at 30",
+      "finalTitle": "this is what free will looks like at 30",
+      "status": "Published",
+      "runtime": "4:26",
+      "postReview": {
+        "reviewedOn": "2026-12-21",
+        "performance": "Published Dec 4, 2026. 41 views; 1.5K impressions; 0.9% CTR; 1:17 average view duration (~29% of 4:26). Browse 57%, Suggested 40%, Other 2% (rounded). No reliable first-seven-day data; thumbnail test inconclusive.",
+        "interpretation": "Encouraging initial Browse/Suggested distribution. Low CTR is a baseline for improvement; not enough evidence to isolate the title, thumbnail or idea. Keep Package A (eating chicken / club split); no further packaging changes planned.",
+        "retention": "Drop-off around the 3 AM segment; spike at party arrival followed by another drop-off. Treat as observations, not established patterns; sample is small.",
+        "subjective": "Editing preceded packaging, so the cut could have been shaped more deliberately around the viewer expectation. Manual editing took too much time relative to idea development and strategy.",
+        "actions": [
+          "Research and validate stronger ideas/angles.",
+          "Develop title and thumbnail direction before editing; packaging first.",
+          "Shape the edit around the promise created by the package.",
+          "Delegate mechanical editing to AI while retaining creative direction.",
+          "Apply findings to future uploads rather than optimizing Video 001 indefinitely."
+        ]
+      }
+    },
+    {
+      "id": "video-002-launch-packaging-review-2026-12-21",
+      "videoTitle": "002_Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "finalTitle": "a 4 min vlog to watch while pooping",
+      "status": "Published",
+      "runtime": "4:14",
+      "reviewDue": "2027-01-03",
+      "launchPackages": [
+        "a 4 min vlog to watch while pooping — single low-angle laughing face (first displayed launch option; current live test selection not independently verified).",
+        "so instead of therapy i'm posting youtube videos — two-panel stressed/happy contrast.",
+        "a 4 min vlog to watch instead of being productive — three-panel gym/work/boxes with timestamps."
+      ],
+      "note": "2026-12-21 — Video 002 launch date Dec 20; three shortlisted launch packages recorded. Production complete in 18 days (approximately 3 working days), Codex V3 approximately 90% complete before manual finishing. Two-week post-upload review due Jan 3, 2027. No test winner established."
     }
   ]
 }
