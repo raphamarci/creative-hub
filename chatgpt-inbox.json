@@ -1089,6 +1089,14 @@
         "a 4 min vlog to watch instead of being productive — three-panel gym/work/boxes with timestamps."
       ],
       "note": "2026-12-21 — Video 002 launch date Dec 20; three shortlisted launch packages recorded. Production complete in 18 days (approximately 3 working days), Codex V3 approximately 90% complete before manual finishing. Two-week post-upload review due Jan 3, 2027. No test winner established."
+    },
+    {
+      "id": "video-003-saturday-off-footage-discovery-2026-12-21",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "activate": true,
+      "next": "Codex footage discovery: assemble chronological source sequence, identify activities and timestamped moments, create report and contact sheet. Use findings to research/validate premise and develop packaging before commissioning creative edit.",
+      "note": "2026-12-21 — User selected footage from Saturday Nov 21 as Video 003/100. Known activities: gym, movies, Central Park, Trader Joe's, more movies; verify using footage. User wants Codex to assemble and analyze raw footage to avoid manually sifting through clips. Footage discovery only, no creative edit or packaging decisions yet. Final title/thumbnail and creative brief to follow."
     }
   ]
 }
