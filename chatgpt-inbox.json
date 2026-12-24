@@ -1174,6 +1174,37 @@
       ],
       "next": "Await/review Codex V2 in Frame.io. Check roadmap, music fixes and Trader Joe’s receipt price annotations. Then request the technical pass (color, dialogue enhancement, audio balance) and final QC. After story lock, commission two pilot Shorts; approve titles and first frames before Codex edits.",
       "note": "2026-12-24 — Video 003 progress: chronological footage discovery, chosen-solitude packaging research/shortlist, 1,000-view 14-day hypothesis, narrative direction, editor brief, Codex V1 and Frame.io V1 review completed. V1 was strong overall; user liked zooms and cuts. V2 commissioned with CSV; main outstanding items roadmap/foreshadowing, music issues and Trader Joe’s receipt price overlays (receipt in footage folder). Codex is controlling Premiere; V2 return not confirmed. Next pass color grade, dialogue enhancement, audio balance, final privacy/creative QC. Packaging shortlist: A: i spent saturday alone (on purpose) / PARTY OF 1 or i’m getting a little too comfortable being alone / BY CHOICE; B: i had one job today (do nothing); C: i live alone and it shows / NO RULES. No final title selected. Chosen solitude, two-brain-cells humor and sincere character moments; no self-help arc. Shorts pilot approved starting with Video 003; two candidate slots only, no clips selected or edits completed. Review V002 due Jan 3. Keep long-form publication independent of Shorts."
+    },
+    {
+      "id": "video-002-scheduled-production-complete-2026-12-20",
+      "videoTitle": "002_Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "status": "Scheduled",
+      "completedStages": [
+        9
+      ],
+      "note": "2026-12-20 — User confirmed Video 002 was scheduled for publication and production was complete (18 days turnaround, about 3 working days). Count toward 100 at scheduling, regardless of analytics."
+    },
+    {
+      "id": "video-002-published-release-confirmed-2026-12-24",
+      "videoTitle": "002_Gym + full workday",
+      "videoInboxId": "video-footage-2026-11-06",
+      "status": "Published",
+      "completedStages": [
+        9
+      ],
+      "finalTitle": "a 4 min vlog to watch while pooping",
+      "note": "2026-12-24 — Release reconciliation: Video 002 published Dec 20. Scheduling, not post-analysis, is the 100-video completion milestone. Review remains due Jan 3."
+    },
+    {
+      "id": "video-001-published-release-confirmed-2026-12-24",
+      "videoTitle": "this is what free will looks like at 30",
+      "videoId": 1,
+      "status": "Published",
+      "completedStages": [
+        9
+      ],
+      "note": "2026-12-24 — Release reconciliation: Video 001 published Dec 4; production completion was confirmed when scheduled Dec 3. Post-analysis is separate."
     }
   ]
 }
