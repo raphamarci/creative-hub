@@ -304,14 +304,15 @@ function libraryContent(k,rows){if(k==='music')return libraryPrefs(k).mode==='ta
 function conceptVisual(k,r){if(!['playbook','epilogue','philosophy'].includes(k))return '';let t=r.title;let v=k==='epilogue'?'▶　···　✦':k==='philosophy'?'▤':t.includes('tracking')?'<span style="letter-spacing:-3px">weeeeeeee</span>　<span style="letter-spacing:4px">weeee</span>':t.includes('typography')?'W e ₑ ₑ':t.includes('Kerning')?'AV　 A V':t.includes('Emotional')?'♡':t.includes('composition')?'◎':'◇';return `<div class="visual-diagram">${v}</div>`}
 function hubTrackerReview(v){
  const pr=data.workflow?.projects?.[String(v.id)]?.postReview||{};
- const fields=[['performance','Performance'],['interpretation','Interpretation'],['retention','Retention'],['subjective','Subjective analysis']];
+ const fields=hubPostReviewFields.map(([k,label])=>[k,label]);
  const actions=Array.isArray(pr.actions)?pr.actions.filter(x=>String(x||'').trim()):[];
  const has=fields.some(([k])=>String(pr[k]||'').trim())||actions.length;
  const due=typeof v.reviewDue==='string'&&v.reviewDue;
  const date=typeof pr.reviewedOn==='string'&&pr.reviewedOn;
  const packages=Array.isArray(v.launchPackages)?v.launchPackages:[];
- if(!has&&!due&&!packages.length)return '';
- return '<div class="tracker-notes tracker-review"><div class="tracker-note-preview">'+(due?'<p><b>Review due:</b> '+esc(due)+'</p>':'')+(has?'<details open><summary><b>Post-upload findings'+(date?' · '+esc(date):'')+'</b></summary>'+fields.filter(([k])=>String(pr[k]||'').trim()).map(([k,label])=>'<div class="tracker-note-section"><b>'+esc(label)+'</b><div>'+esc(pr[k])+'</div></div>').join('')+(actions.length?'<div class="tracker-note-section"><b>Actions for next upload</b><ol>'+actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'</details>':'')+(packages.length?'<details><summary>Launch packaging options</summary><ul>'+packages.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
+ const w=data.workflow?.projects?.[String(v.id)]||{},h=w.hypothesis||{},shorts=w.shorts||[];
+ if(!has&&!due&&!packages.length&&!h.views&&!shorts.length)return '';
+ return '<div class="tracker-notes tracker-review"><div class="tracker-note-preview">'+(due?'<p><b>Review due:</b> '+esc(due)+'</p>':'')+(h.views?'<p><b>14-day expectation:</b> '+esc(h.views)+'</p>':'')+(shorts.length?'<details><summary>Shorts ('+shorts.length+')</summary><ul>'+shorts.map((x,i)=>'<li>'+esc('Short '+(i+1)+' · '+(x.status||'Discovery')+(x.title?' — '+x.title:''))+'</li>').join('')+'</ul></details>':'')+(has?'<details open><summary><b>Post-upload findings'+(date?' · '+esc(date):'')+'</b></summary>'+fields.filter(([k])=>String(pr[k]||'').trim()).map(([k,label])=>'<div class="tracker-note-section"><b>'+esc(label)+'</b><div>'+esc(pr[k])+'</div></div>').join('')+(actions.length?'<div class="tracker-note-section"><b>Actions for next upload</b><ol>'+actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'</details>':'')+(packages.length?'<details><summary>Launch packaging options</summary><ul>'+packages.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
 }
 function hubTrackerNotes(raw){
  const notes=String(raw||'').trim();if(!notes)return '';
@@ -408,12 +409,18 @@ function hubWorkflowRows(w){
  rows[8].description='Address necessary review revisions, verify privacy and sound, export the final file, and watch it before publication.';
  const ownerId=Object.keys(data.workflow?.projects||{}).find(id=>data.workflow.projects[id]===w);
  const owner=data.videos.find(v=>String(v.id)===ownerId);
- const historical=!owner||String(owner.id)==='1'||owner.inboxId==='video-footage-2026-11-06'||/2026-11-06|Halloween in NYC/i.test(String(owner.title||''))||['Scheduled','Published','Archived'].includes(owner.status);
+ const historical=!owner||String(owner.id)==='1'||owner.inboxId==='video-footage-2026-11-06'||/2026-11-06|Halloween in NYC/i.test(String(owner.title||''));
  if(!historical){
   rows[0].description='Review raw footage, identify usable moments and thumbnail frames.';
   rows[7].name='Creator-owned packaging';
   rows[7].description='You supply the working title, thumbnail direction and viewer promise before Codex edits. Codex does not choose packaging.';
   rows[7].reference='packaging';
+  rows[15]={i:15,name:'Research and validate idea',description:'Check Diana fit, relevant outliers and counterexamples before choosing a package; avoid cherry-picking.',reference:'idea-research'};
+  rows[16]={i:16,name:'Record prepublication hypothesis',description:'Set a 14-day view expectation, relative performance if meaningful, evidence against and for, and a testable storytelling hypothesis.',reference:'philosophy'};
+  rows[17]={i:17,name:'Review V2 revisions',description:'Check Frame.io notes against the actual V2, including narrative roadmap, music, graphics and required corrections. Request remaining fixes.',reference:'ai-prompts'};
+  rows[4].name='Structure and comedic polish'; rows[4].description='Lock the story and roadmap, pacing, humor, graphics and captions with creator approval.';
+  rows[5].name='Technical audio pass'; rows[5].description='Enhance dialogue, balance dialogue/music/SFX and verify levels and transitions.';
+  rows[6].name='Color grade and captions'; rows[6].description='Correct and match shots, grade the cut and verify captions and graphics.';
   rows[1].name='Synopsis and flow';
   rows[1].description='Set the intended story, scene progression and opening/ending based on the approved package.';
   rows[14]={i:14,name:'Complete editor’s brief',description:'Copy the reusable brief; supply must-keep moments, granular instructions, specific shots and VO selections, plus privacy restrictions.',reference:'ai-prompts',promptId:'editor-brief'};
@@ -422,7 +429,7 @@ function hubWorkflowRows(w){
   rows[3].name='Review and revise first cut';
   rows[3].description='Watch the review export, give timestamped feedback, verify XML import and refine pacing.';
   rows[12]={i:12,name:'Final creative review',description:'Review story, pacing, personality and privacy; external AI review is optional and never decides packaging.',reference:'ai-prompts',promptId:'readiness'};
-  return [0,7,1,14,2,3,4,5,6,12,8,9].map(i=>rows[i]);
+  return [0,15,7,16,1,14,2,3,17,4,5,6,12,8,9].map(i=>rows[i]);
  }
  rows[12]={i:12,name:'AI edit review + thumbnail discovery',description:'Export V1, watch and verify privacy before upload, then run the independent Gemini creative review without revealing title ideas. Review the timestamped feedback and identify necessary revisions.',reference:'ai-prompts',promptId:'edit'};
  rows[13]={i:13,name:'AI packaging review',description:'In the same Gemini conversation, provide shortlisted titles after the blind review. Compare ranked title/thumbnail combinations and verify source frames before choosing packaging.',reference:'ai-prompts',promptId:'packaging'};
@@ -468,10 +475,13 @@ function hubApplyWorkflowUpdates(feed){
    if(u.detailedEdit===true)w.detailedEdit=true;
    if(typeof u.finalTitle==='string'&&u.finalTitle.trim()){v.title=u.finalTitle.trim().slice(0,1000);v.packaging=v.title;}
    if(typeof u.reviewDue==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(u.reviewDue))v.reviewDue=u.reviewDue;
+   if(typeof u.workingPackaging==='string'&&!['Scheduled','Published','Archived'].includes(v.status))v.packaging=u.workingPackaging.slice(0,1000);
+   if(u.hypothesis&&typeof u.hypothesis==='object'){w.hypothesis??={};for(const k of ['views','relative','evidence','counter','experiment'])if(typeof u.hypothesis[k]==='string'&&!String(w.hypothesis[k]||'').trim())w.hypothesis[k]=u.hypothesis[k].slice(0,4000);}
+   if(Array.isArray(u.shorts)&&!Array.isArray(w.shorts))w.shorts=u.shorts.slice(0,10).map(x=>({...x}));
    if(Array.isArray(u.launchPackages))v.launchPackages=u.launchPackages.filter(x=>typeof x==='string').slice(0,10).map(x=>x.slice(0,1000));
    if(u.postReview&&typeof u.postReview==='object'){
      const pr=w.postReview??={};
-     for(const k of ['performance','interpretation','retention','subjective','reviewedOn'])if(typeof u.postReview[k]==='string')pr[k]=u.postReview[k].slice(0,4000);
+     for(const k of [...hubPostReviewFields.map(x=>x[0]),'reviewedOn'])if(typeof u.postReview[k]==='string')pr[k]=u.postReview[k].slice(0,4000);
      if(Array.isArray(u.postReview.actions)){pr.actions=u.postReview.actions.filter(x=>typeof x==='string').slice(0,5).map(x=>x.slice(0,1000));pr.actionsComplete=pr.actions.filter(x=>x.trim()).length>=3;}
    }
    if(u.status==='Published'&&v.status!=='Archived'){v.status='Published';v.priority='Done';}
@@ -503,10 +513,15 @@ function hubApplyWorkflowUpdates(feed){
 
 
 const hubPostReviewFields=[
- ['performance','Performance review','Views, impressions, CTR, watch time and A/B results when available.'],
+ ['performance','Performance review','Views, impressions, CTR, watch time, relative ranking and A/B results when available. Record the age of the video at measurement.'],
+ ['expectation','Expected vs. actual performance','Compare with the saved 14-day prediction and same-age channel baseline. No retrospective rewriting.'],
+ ['topic','Topic & packaging','What helped or limited audience interest? What evidence supports the package?'],
+ ['trajectory','Trajectory & traffic','Climbing, plateauing or declining; Browse, Suggested, Search and other sources.'],
  ['interpretation','Data interpretation','What the data supports, what is uncertain, and what could explain the results.'],
  ['retention','Retention review','Opening, drop-offs, pacing and rewatch moments.'],
- ['subjective','Subjective analysis','Humor, storytelling, personality, editing and creative satisfaction.']
+ ['subjective','Subjective analysis','What improved in packaging, shooting and editing? More/less of what? Humor, personality, creative satisfaction.'],
+ ['bias','Bias and confidence check','Observation → hypothesis → alternative explanation → confidence → next experiment. Check confirmation, survivorship, selection, recency, hindsight, anchoring, attribution, overfitting, self-serving bias and small samples.'],
+ ['metrics','Advanced metrics (when enough data)','Compare at matched video age or clearly stated view controls: intro retention, AVD/APV, source-specific CTR, audience behavior, recurring patterns across both wins and misses. Defer when insufficient.']
 ];
 function hubReviewPoints(w){return Array.isArray(w.postReview?.actions)?w.postReview.actions.slice(0,5):[]}
 function hubReviewCount(w){return hubReviewPoints(w).filter(a=>String(a||'').trim()).length}
@@ -521,7 +536,7 @@ function hubSetReviewPoint(i,value){
 function hubSetReviewComplete(checked){const w=activeWorkflow();w.postReview??={};w.postReview.actionsComplete=checked&&hubReviewCount(w)>=3;save();render()}
 function hubPostReviewPanel(w){
  const a=hubReviewPoints(w),count=hubReviewCount(w),pr=w.postReview||{};
- return '<div class="panel section post-review"><h2>Post-upload review</h2><p class="tiny">Review each upload as evidence becomes available. Minimum: 3–5 concrete improvements for the next video, even without sufficient analytics. Do not delay the next upload for data or A/B results.</p><details class="review-analysis"><summary>Full review (optional when data is limited)</summary>'+hubPostReviewFields.map(([k,title,desc])=>'<label class="field">'+esc(title)+'<span class="muted tiny">'+esc(desc)+'</span><textarea class="workflow-note" oninput="hubSetReviewField(\''+k+'\',this.value)">'+esc(pr[k]||'')+'</textarea></label>').join('')+'</details><h3>Action points for next upload</h3><p id="hub-review-count" class="tiny">'+count+'/5 action points · minimum 3</p>'+Array.from({length:5},(_,i)=>'<label class="field">Action '+(i+1)+(i>=3?' (optional)':'')+'<textarea class="workflow-note review-action" oninput="hubSetReviewPoint('+i+',this.value)" placeholder="Specific improvement to implement">'+esc(a[i]||'')+'</textarea></label>').join('')+'<label class="todo"><input type="checkbox" id="hub-review-complete" '+(pr.actionsComplete&&count>=3?'checked ':'')+(count<3?'disabled ':'')+'onchange="hubSetReviewComplete(this.checked)"> <span>Action points ready for next upload</span></label></div>';
+ return '<div class="panel section post-review"><h2>Post-upload review</h2><p class="tiny">Review around 14 days after publication; record actual measurement age. Separate observations from hypotheses. Minimum: 3–5 concrete improvements even with little data. Do not delay uploads for analytics or A/B results.</p><details class="review-analysis"><summary>Full review (optional when data is limited)</summary>'+hubPostReviewFields.map(([k,title,desc])=>'<label class="field">'+esc(title)+'<span class="muted tiny">'+esc(desc)+'</span><textarea class="workflow-note" oninput="hubSetReviewField(\''+k+'\',this.value)">'+esc(pr[k]||'')+'</textarea></label>').join('')+'</details><h3>Action points for next upload</h3><p id="hub-review-count" class="tiny">'+count+'/5 action points · minimum 3</p>'+Array.from({length:5},(_,i)=>'<label class="field">Action '+(i+1)+(i>=3?' (optional)':'')+'<textarea class="workflow-note review-action" oninput="hubSetReviewPoint('+i+',this.value)" placeholder="Specific improvement to implement">'+esc(a[i]||'')+'</textarea></label>').join('')+'<label class="todo"><input type="checkbox" id="hub-review-complete" '+(pr.actionsComplete&&count>=3?'checked ':'')+(count<3?'disabled ':'')+'onchange="hubSetReviewComplete(this.checked)"> <span>Action points ready for next upload</span></label></div>';
 }
 
 function workflow(){const w=activeWorkflow(),id=String(data.workflow.currentId),video=data.videos.find(v=>String(v.id)===id),stages=hubWorkflowRows(w),count=stages.filter(r=>w.done.includes(r.i)).length;return `<div class="top"><div><h1>Current Video Workflow</h1><p>One video at a time. Save progress, finish, publish.</p></div><button class="primary" onclick="nav('videos')">Open video tracker</button></div><div class="panel"><div class="workflow-head"><div style="flex:1;min-width:220px"><div class="tiny muted" style="margin-bottom:8px">ACTIVE VIDEO</div><select aria-label="Active video" onchange="setWorkflowVideo(this.value)">${data.videos.map(v=>`<option value="${v.id}" ${String(v.id)===id?'selected':''}>${esc(v.title)}</option>`).join('')}</select></div><div style="min-width:170px"><div class="tiny muted">WORKFLOW PROGRESS</div><div class="stat" style="font-size:24px">${count} / ${stages.length}</div></div></div><div class="progress" style="margin-top:14px"><div style="width:${100*count/stages.length}%;background:var(--workflow-color)"></div></div><p class="tiny">Status: ${esc(video?.status||'—')} · Footage: ${esc(video?.footage||'—')} · Packaging: ${esc(video?.packaging||'Not chosen')}${w.runtime?' · Last confirmed runtime: '+esc(w.runtime):''}</p></div><div class="workflow-columns"><div class="panel"><h2>Editing checklist</h2>${stages.map(({i,name,description,reference,promptId},position)=>`<div class="stage"><input id="stage-${i}" type="checkbox" ${w.done.includes(i)?'checked':''} onchange="setWorkflowStage(${i},this.checked)"><label for="stage-${i}"><b>${position+1}. ${esc(name)}</b><small>${esc(description)}</small><small>${promptId?`<button type="button" onclick="event.preventDefault();event.stopPropagation();hubOpenAIPrompt('${promptId}')">Open AI prompt ↗</button>`:reference?`<button type="button" onclick="nav('${reference}')">Open reference ↗</button>`:''}</small></label></div>`).join('')}</div><div style="display:grid;gap:18px;align-content:start"><div class="panel"><h2>Next editing action</h2><p class="tiny">Write the very next concrete step.</p><textarea class="workflow-note" oninput="setWorkflowField('next',this.value)" placeholder="Example: review the 20 minutes of Halloween street footage…">${esc(w.next)}</textarea></div><div class="panel"><h2>Story and editing notes</h2><p class="tiny">Keep timecodes, funny moments, missing shots, and packaging thoughts here.</p><textarea class="workflow-note" style="min-height:200px" oninput="setWorkflowField('notes',this.value)" placeholder="00:42 — funny reaction…">${esc(w.notes)}</textarea></div><div class="panel"><h2>Quick navigation</h2><div class="tile-actions"><button onclick="nav('packaging')">Packaging Library</button><button onclick="nav('editing')">Editing Playbook</button><button onclick="nav('playbook')">Packaging Playbook</button><button onclick="nav('shots')">Shot Library</button><button onclick="nav('epilogue')">Epilogue</button><button onclick="nav('philosophy')">Project Philosophy</button><button onclick="nav('ai-prompts')">AI Prompts</button></div></div></div></div>${hubPostReviewPanel(w)}`}
@@ -781,18 +796,38 @@ home=function(){
  <section class="panel pilot-hero"><div class="muted tiny">VIDEOS COMPLETED</div><div class="pilot-progress"><strong>${completed}</strong><span class="muted">/ 100</span></div>
  <div class="progress pilot-countbar" role="progressbar" aria-label="Episodes completed" aria-valuenow="${Math.min(100,completed)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${Math.min(100,completed)}%"></div></div><p class="tiny">${published} published · ${scheduled} scheduled</p></section>
  <section class="panel section pilot-hero"><h2>Current priority</h2>${current?`<h3 class="pilot-focus">${esc(current.title)}</h3><p class="muted">${esc(current.status||'')}${w?.runtime?' · '+esc(w.runtime):''}</p>
- <div class="pilot-next"><strong>Next action</strong>${esc(next)}</div><div class="pilot-work-links"><button class="primary" onclick="nav('workflow');setWorkflowVideo(${Number(current.id)})">Open episode workflow</button></div>
+ <div class="pilot-next"><strong>Next action</strong>${esc(next)}</div><p class="tiny">${esc(w?.hypothesis?.views?'14-day expectation: '+w.hypothesis.views+' views':'')}${w?.shorts?.length?' · '+w.shorts.length+' Shorts tracked':''}</p><p class="tiny">${w?hubWorkflowRows(w).filter(r=>w.done?.includes(r.i)).length+'/'+hubWorkflowRows(w).length+' long-form stages complete':''}</p><div class="pilot-work-links"><button class="primary" onclick="nav('workflow');setWorkflowVideo(${Number(current.id)})">Open episode workflow</button></div>
 `:'<p>No active episode. Pick one in Current Workflow.</p><button class="primary" onclick="nav(\'workflow\')">Open workflow</button>'}
- </section>`;
+ </section><section class="panel section"><h2>Reviews</h2>${data.videos.filter(v=>v.reviewDue&&!data.workflow?.projects?.[String(v.id)]?.postReview?.reviewedOn).map(v=>`<p>${esc(v.title)} · ${esc(v.reviewDue)} <button class="secondary" onclick="nav('workflow');setWorkflowVideo(${Number(v.id)})">Open review</button></p>`).join('')||'<p class="tiny">No dated open reviews.</p>'}</section>${hubBenchmarkPanel()}`;
 };
+
+const hubHypothesisFields=[['views','Expected views at 14 days','Record a numeric prediction before publication.'],['relative','Expected relative performance','Use rank / 1 of 10 only when meaningful; otherwise N/A.'],['evidence','Supporting evidence','Outliers, viewer promise, relevant comparisons and why.'],['counter','Counterevidence and uncertainty','Weaknesses, alternative angles, failed comparables, sample limitations.'],['experiment','Experiment and predicted outcome','What change are we testing and what would change our mind?']];
+function hubSetHypothesis(k,val){const w=activeWorkflow();w.hypothesis??={};w.hypothesis[k]=val;save()}
+function hubHypothesisPanel(w){
+ const h=w.hypothesis||{};
+ return '<section class="panel section"><h2>Prepublication hypothesis</h2><p class="tiny">Capture before upload. Retain the original prediction when reviewing results.</p>'+hubHypothesisFields.map(([k,label,desc])=>'<label class="field">'+esc(label)+'<span class="tiny muted">'+esc(desc)+'</span><textarea class="workflow-note" oninput="hubSetHypothesis(\''+k+'\',this.value)">'+esc(h[k]||'')+'</textarea></label>').join('')+'</section>';
+}
+const hubShortFields=[['story','Standalone story / source timestamps'],['title','Title candidates / approved title'],['frame','First-frame candidates / approved first frame'],['edit','Codex edit notes / export'],['link','Published Short / parent link'],['metrics','Shorts review: viewed vs. swiped, retention/APV, engagement, available traffic to parent; note age and uncertainty']];
+const hubShortStatuses=['Discovery','Packaging review','Editing','Final review','Published','Parked'];
+function hubShortSet(i,k,val){const w=activeWorkflow();if(!w.shorts?.[i])return;w.shorts[i][k]=val;save();if(k==='status')render()}
+function hubShortAdd(){const w=activeWorkflow();w.shorts??=[];w.shorts.push({status:'Discovery'});save();render()}
+function hubShortsPanel(w){
+ const list=w.shorts||[];
+ return '<section class="panel section"><h2>Shorts · optional post-lock branch</h2><p class="tiny">After long-form story lock, Codex discovers self-contained micro-stories from the final and raw footage. Approve title and first frame before Codex fully edits; publish after the parent is live. Shorts never count toward the 100 long-form videos or block publication.</p>'+list.map((x,i)=>'<details class="panel section" '+(i===0?'open':'')+'><summary><b>Short '+(i+1)+' · '+esc(x.status||'Discovery')+'</b></summary><label class="field">Status<select onchange="hubShortSet('+i+',\'status\',this.value)">'+hubShortStatuses.map(t=>'<option '+(t===(x.status||'Discovery')?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'+hubShortFields.map(([k,l])=>'<label class="field">'+esc(l)+'<textarea class="workflow-note" oninput="hubShortSet('+i+',\''+k+'\',this.value)">'+esc(x[k]||'')+'</textarea></label>').join('')+'</details>').join('')+'<button class="secondary" onclick="hubShortAdd()">+ Track a Short</button></section>';
+}
+function hubBenchmarkPanel(){
+ const rows=data.videos.filter(v=>['Published','Scheduled'].includes(v.status)).map(v=>{const w=data.workflow?.projects?.[String(v.id)]||{},p=w.postReview||{},h=w.hypothesis||{};return '<tr><td>'+esc(v.title)+'</td><td>'+esc(h.views||'Not recorded')+'</td><td>'+esc(p.performance||'Pending')+'</td><td>'+esc(p.trajectory||'Pending')+'</td><td>'+esc(p.metrics||'Insufficient / pending')+'</td></tr>'}).join('');
+ return '<section class="panel section"><h2>Cross-video review benchmarks</h2><p class="tiny">Compare at equivalent ages. Historical snapshots at other ages are descriptive, not a 14-day benchmark. No ranking or firm pattern until enough comparable evidence exists.</p><details><summary>Review snapshots</summary><div style="overflow-x:auto"><table><thead><tr><th>Video</th><th>14-day prediction</th><th>Actual snapshot / age</th><th>Traffic / trajectory</th><th>Advanced metrics</th></tr></thead><tbody>'+rows+'</tbody></table></div></details></section>';
+}
+
 const pilotLegacyWorkflow=workflow;
 workflow=function(){
  const html=pilotLegacyWorkflow(),id=String(data.workflow?.currentId||'');
  const v=data.videos.find(x=>String(x.id)===id);
  if(!v)return html;
- const entries=(hubPriorityFeed||[]).filter(u=>String(u.videoTitle||'').trim().toLowerCase()===String(v.title||'').trim().toLowerCase()).slice().reverse();
+ const entries=(hubPriorityFeed||[]).filter(u=>(v.inboxId&&u.videoInboxId===v.inboxId)||String(u.videoTitle||'').trim().toLowerCase()===String(v.title||'').trim().toLowerCase()).slice().reverse();
  const cards=entries.map(u=>'<p>'+esc(u.note||u.next||'')+'</p>').join('');
- return html+'<section class="panel section"><details><summary>Episode history ('+entries.length+')</summary>'+(cards||'<p class="muted">No dated inbox notes for this episode.</p>')+(v.notes?'<details><summary>All saved project notes</summary><p>'+esc(v.notes)+'</p></details>':'')+'</details></section>';
+ return html+hubHypothesisPanel(activeWorkflow())+hubShortsPanel(activeWorkflow())+'<section class="panel section"><details><summary>Episode history ('+entries.length+')</summary>'+(cards||'<p class="muted">No dated inbox notes for this episode.</p>')+(v.notes?'<details><summary>All saved project notes</summary><p>'+esc(v.notes)+'</p></details>':'')+'</details></section>';
 };
 function pilotHydrate(){
  const cards=[...document.querySelectorAll('[data-pilot-key]')];
