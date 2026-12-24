@@ -344,7 +344,7 @@ const workflowStages=[
 ['Color and captions','Correct exposure/color, add readable captions and annotations.'],
 ['Packaging','Choose title and thumbnail that honestly match the finished video.'],
 ['Final review and export','Watch beginning to end, check sound, then export and review file.'],
-['Publish','Upload video, title, description, thumbnail, and verify playback.']
+['Schedule or publish','Upload with final title, description and thumbnail. Count production complete as soon as scheduling is confirmed; review analytics independently.']
 ];
 const photo={
 'Lofi Girl desk angle':'photo-1498050108023-c5249f4df085',
@@ -461,17 +461,36 @@ function hubResetAIPrompt(id){
  document.getElementById('ai-prompt-status-'+id).textContent='Original restored.';
 }
 function hubOpenAIPrompt(id){nav('ai-prompts');document.getElementById('ai-prompt-'+id)?.scrollIntoView({block:'start'});}
+function hubEpisodeMatch(u){
+ const norm=t=>String(t||'').trim().toLowerCase().replace(/\s+/g,' ');
+ const known=u.videoInboxId==='video-footage-2026-11-06'||['002_gym + full workday','2026-11-06 — gym + full workday','a 4 min vlog to watch while pooping'].includes(norm(u.videoTitle));
+ const aliases=known?['002_gym + full workday','2026-11-06 — gym + full workday','a 4 min vlog to watch while pooping','002_gym_work_4k','002_gym_work']:[];
+ const exact=data.videos.find(v=>norm(v.title)===norm(u.videoTitle));
+ const inbox=typeof u.videoInboxId==='string'&&data.videos.find(v=>v.inboxId===u.videoInboxId);
+ return inbox||exact||(known?data.videos.find(v=>aliases.includes(norm(v.title))||aliases.includes(norm(v.packaging))):null)||(u.videoId===1?data.videos.find(v=>String(v.id)==='1'&&/halloween|free will/i.test(String(v.title||''))):null);
+}
+function hubConfirmRelease(v,w,status){
+ if(!['Scheduled','Published'].includes(status)||v.status==='Archived')return false;
+ let changed=false;
+ if(status==='Published'&&v.status!=='Published'){v.status='Published';changed=true}
+ else if(status==='Scheduled'&&['Idea','Footage available','Ready','Editing'].includes(v.status)){v.status='Scheduled';changed=true}
+ if(['Scheduled','Published'].includes(v.status)){
+   if(v.priority!=='Done'){v.priority='Done';changed=true}
+   if(!Array.isArray(w.done)||!w.done.includes(9)){w.done=[...new Set([...(Array.isArray(w.done)?w.done:[]),9])];changed=true}
+ }
+ return changed;
+}
 function hubApplyWorkflowUpdates(feed){
  let changed=0;
  if(!Array.isArray(feed.workflowUpdates))return changed;
  for(const u of feed.workflowUpdates){
    if(!u||typeof u.id!=='string'||!/^[a-zA-Z0-9._-]{1,100}$/.test(u.id)||typeof u.videoTitle!=='string')continue;
-   const v=(typeof u.videoInboxId==='string'&&data.videos.find(v=>v.inboxId===u.videoInboxId))||data.videos.find(v=>String(v.title||'').trim().toLowerCase()===u.videoTitle.trim().toLowerCase())||(u.videoId===1?data.videos.find(v=>String(v.id)==='1'&&/halloween|free will/i.test(String(v.title||''))):null);
+   const v=hubEpisodeMatch(u);
    if(!v)continue;
    data.workflow??={};data.workflow.projects??={};
    const id=String(v.id),w=data.workflow.projects[id]??={done:[],notes:'',next:'',updated:''};
    const applied=Array.isArray(w.appliedChatUpdates)?w.appliedChatUpdates:[];
-   if(applied.includes(u.id)){if(u.status==='Scheduled'&&['Idea','Footage available','Ready','Editing'].includes(v.status)&&!w.scheduledStatusMigrated){v.status='Scheduled';w.scheduledStatusMigrated=true;changed++}continue;}
+   if(applied.includes(u.id)){if(hubConfirmRelease(v,w,u.status))changed++;continue;}
    if(u.detailedEdit===true)w.detailedEdit=true;
    if(typeof u.finalTitle==='string'&&u.finalTitle.trim()){v.title=u.finalTitle.trim().slice(0,1000);v.packaging=v.title;}
    if(typeof u.reviewDue==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(u.reviewDue))v.reviewDue=u.reviewDue;
@@ -484,7 +503,7 @@ function hubApplyWorkflowUpdates(feed){
      for(const k of [...hubPostReviewFields.map(x=>x[0]),'reviewedOn'])if(typeof u.postReview[k]==='string')pr[k]=u.postReview[k].slice(0,4000);
      if(Array.isArray(u.postReview.actions)){pr.actions=u.postReview.actions.filter(x=>typeof x==='string').slice(0,5).map(x=>x.slice(0,1000));pr.actionsComplete=pr.actions.filter(x=>x.trim()).length>=3;}
    }
-   if(u.status==='Published'&&v.status!=='Archived'){v.status='Published';v.priority='Done';}
+   if(u.status==='Published')hubConfirmRelease(v,w,u.status);
    const allowed=new Set(hubWorkflowRows(w).map(r=>r.i));
    w.done=[...new Set([...(Array.isArray(w.done)?w.done:[]),...(Array.isArray(u.completedStages)?u.completedStages.filter(i=>allowed.has(i)):[])])];
    if(typeof u.runtime==='string'&&/^\d+:\d{2}$/.test(u.runtime))w.runtime=u.runtime;
@@ -499,7 +518,7 @@ function hubApplyWorkflowUpdates(feed){
      w.next=next;
    }
    if(u.status==='Editing'&&['Idea','Footage available','Ready','Editing'].includes(v.status))v.status='Editing';
-   if(u.status==='Scheduled'&&['Idea','Footage available','Ready','Editing','Scheduled'].includes(v.status)){v.status='Scheduled';w.scheduledStatusMigrated=true;}
+   if(u.status==='Scheduled')hubConfirmRelease(v,w,u.status);
    // Switch active workflow only when explicitly requested in a new inbox update.
    if(u.activate===true&&!['Scheduled','Published','Archived'].includes(v.status)){data.workflow.currentId=id;v.priority='Now';}
    // Preserve all pre-existing checked steps.
@@ -649,7 +668,7 @@ async function hubCheckInbox(){
      if(!title)continue;
      const sourceUrl=k==='music'?hubMusicSafeUrl(i.entry.url):String(i.entry.url||'');
      if(sourceUrl===null)continue;
-     const duplicate=data[k].find(row=>(k==='music'&&sourceUrl&&hubMusicSafeUrl(row.url)===sourceUrl)||(row.title||'').trim().toLowerCase()===title.toLowerCase()&&(k!=='music'||String(row.artist||'').trim().toLowerCase()===String(i.entry.artist||'').trim().toLowerCase()));
+     const duplicate=(k==='videos'&&i.id==='video-footage-2026-11-06'?hubEpisodeMatch({videoInboxId:i.id,videoTitle:title}):null)||data[k].find(row=>(k==='music'&&sourceUrl&&hubMusicSafeUrl(row.url)===sourceUrl)||(row.title||'').trim().toLowerCase()===title.toLowerCase()&&(k!=='music'||String(row.artist||'').trim().toLowerCase()===String(i.entry.artist||'').trim().toLowerCase()));
      if(duplicate){duplicate.inboxId=i.id;linked++;continue}
      const entry={};
      for(const [field] of schema[k])if(typeof i.entry[field]==='string')entry[field]=i.entry[field].slice(0,10000);
@@ -794,7 +813,7 @@ home=function(){
  const next=String(w?.next||latest?.next||'Set the next action in Current Workflow.');
  return `<div class="top"><div><h1>@RAPHAMARCI30</h1><p>Your 100-video diary.</p></div></div>
  <section class="panel pilot-hero"><div class="muted tiny">VIDEOS COMPLETED</div><div class="pilot-progress"><strong>${completed}</strong><span class="muted">/ 100</span></div>
- <div class="progress pilot-countbar" role="progressbar" aria-label="Episodes completed" aria-valuenow="${Math.min(100,completed)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${Math.min(100,completed)}%"></div></div><p class="tiny">${published} published · ${scheduled} scheduled</p></section>
+ <div class="progress pilot-countbar" role="progressbar" aria-label="Episodes completed" aria-valuenow="${Math.min(100,completed)}" aria-valuemin="0" aria-valuemax="100"><div style="width:${Math.min(100,completed)}%"></div></div><p class="tiny">${published} published · ${scheduled} scheduled · scheduling counts as complete</p></section>
  <section class="panel section pilot-hero"><h2>Current priority</h2>${current?`<h3 class="pilot-focus">${esc(current.title)}</h3><p class="muted">${esc(current.status||'')}${w?.runtime?' · '+esc(w.runtime):''}</p>
  <div class="pilot-next"><strong>Next action</strong>${esc(next)}</div><p class="tiny">${esc(w?.hypothesis?.views?'14-day expectation: '+w.hypothesis.views+' views':'')}${w?.shorts?.length?' · '+w.shorts.length+' Shorts tracked':''}</p><p class="tiny">${w?hubWorkflowRows(w).filter(r=>w.done?.includes(r.i)).length+'/'+hubWorkflowRows(w).length+' long-form stages complete':''}</p><div class="pilot-work-links"><button class="primary" onclick="nav('workflow');setWorkflowVideo(${Number(current.id)})">Open episode workflow</button></div>
 `:'<p>No active episode. Pick one in Current Workflow.</p><button class="primary" onclick="nav(\'workflow\')">Open workflow</button>'}
