@@ -733,6 +733,46 @@
         "notes": "User-supplied reusable title add-on; playful invitation to the audience."
       },
       "images": []
+    },
+    {
+      "id": "philosophy-bias-check-2026-12-24",
+      "collection": "philosophy",
+      "entry": {
+        "title": "Evidence-first strategy and bias checks",
+        "category": "Research, packaging and analysis",
+        "notes": "At research, packaging selection and post-analysis, actively challenge confirmation, survivorship, selection, recency, hindsight, anchoring, attribution, overfitting, self-serving bias and law of small numbers. Include underperformers and counterexamples; match topic/format/audience; distinguish related demand from proof of execution. Rank independently before seeing creator preferences when practical. Record observation → hypothesis → alternative explanation → confidence → experiment. Do not convert a single spike/drop or tiny dataset into a causal rule. Challenge preferred packaging respectfully when evidence disagrees."
+      },
+      "images": []
+    },
+    {
+      "id": "philosophy-review-framework-2026-12-24",
+      "collection": "philosophy",
+      "entry": {
+        "title": "14-day hypothesis and post-upload review",
+        "category": "Review and iteration",
+        "notes": "Before publication record expected views at day 14, relative ranking if meaningful, supporting/counter evidence and one structural or packaging experiment. At approximately day 14 compare actual performance, topic/packaging, trajectory, traffic sources, retention curve (exit, gradual decline, flat holds, spikes/skips), self-reflection and bias/confidence; derive 3–5 actions for next upload. Record actual snapshot age. Keep reviews lightweight on limited data; never postpone uploads. Later benchmark matched-age introductions, AVD/APV, source-specific CTR, audience behavior and patterns across both outliers and flops. Preserve original prediction."
+      },
+      "images": []
+    },
+    {
+      "id": "philosophy-shorts-pilot-2026-12-24",
+      "collection": "philosophy",
+      "entry": {
+        "title": "Shorts — complete micro-stories, not advertisements",
+        "category": "Format strategy",
+        "notes": "Pilot two Shorts from Video 003 after long-form story lock. Each is a standalone slice-of-life story Diana would choose even without seeing the parent. Codex discovers source moments, proposes distinct titles and first frames, creator approves direction, Codex fully edits and exports. Publish once parent is live and link each to the corresponding long form. No cliffhanger-only teasers, manufactured events or forced trends. Original micro-stories remain an option. Track Shorts separately from the 100 long-form videos; eventual cadence 2 long-form + 1–2 Shorts/week when stable, subordinate to long-form cadence."
+      },
+      "images": []
+    },
+    {
+      "id": "editing-shorts-playbook-2026-12-24",
+      "collection": "editing",
+      "entry": {
+        "title": "Shorts editing playbook — Codex",
+        "category": "Short-form editing",
+        "notes": "Use locked long-form or original footage. Select one complete setup, development and payoff with context understandable to Diana. Supply source timestamps, title and first-frame candidates before editing. After creator approval fully edit in 9:16, reframe intentionally, use readable accurate captions, quicker cuts and selectively more VFX, preserve real reactions and pauses when funny, keep dialogue clear and audio balanced, verify privacy and export. No arbitrary duration target, generic trend treatment, invented footage or unnecessary filler. Use authorized assets only. Review first frame, clarity, payoff, captions, mobile framing and sound before publishing. Record parent link and separate Shorts metrics when available."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
@@ -1097,6 +1137,43 @@
       "activate": true,
       "next": "Codex footage discovery: assemble chronological source sequence, identify activities and timestamped moments, create report and contact sheet. Use findings to research/validate premise and develop packaging before commissioning creative edit.",
       "note": "2026-12-21 — User selected footage from Saturday Nov 21 as Video 003/100. Known activities: gym, movies, Central Park, Trader Joe's, more movies; verify using footage. User wants Codex to assemble and analyze raw footage to avoid manually sifting through clips. Footage discovery only, no creative edit or packaging decisions yet. Final title/thumbnail and creative brief to follow."
+    },
+    {
+      "id": "video-003-strategy-v2-shorts-2026-12-24",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "activate": true,
+      "status": "Editing",
+      "completedStages": [
+        0,
+        15,
+        7,
+        16,
+        1,
+        14,
+        2,
+        3
+      ],
+      "workingPackaging": "Chosen solitude — i’m getting a little too comfortable being alone / i spent saturday alone (on purpose) / i live alone and it shows (final package not locked)",
+      "hypothesis": {
+        "views": "1000",
+        "relative": "N/A — too few channel uploads for a meaningful 1-of-10 ranking.",
+        "evidence": "Chosen solitude / funny solo adulthood; Agua supplied multiple relevant solo-life outliers and a clear viewer promise. Creator expects 1,000 views by day 14.",
+        "counter": "References support related audience interest, not guaranteed demand for this exact vlog. Channel baseline is small, the package is not locked and sample size is limited.",
+        "experiment": "Package before editing; opening and roadmap establish what to look forward to. Assess whether the delivered solo-day story fulfills the promise, and compare reach and early retention against similarly aged future uploads."
+      },
+      "shorts": [
+        {
+          "status": "Discovery",
+          "story": "Pilot candidate 1: Codex to inspect the locked long-form and raw footage for a real, standalone comedic or sincere story. No clip selected yet."
+        },
+        {
+          "status": "Discovery",
+          "story": "Pilot candidate 2: Codex to identify a different self-contained story. No clip selected yet."
+        }
+      ],
+      "next": "Await/review Codex V2 in Frame.io. Check roadmap, music fixes and Trader Joe’s receipt price annotations. Then request the technical pass (color, dialogue enhancement, audio balance) and final QC. After story lock, commission two pilot Shorts; approve titles and first frames before Codex edits.",
+      "note": "2026-12-24 — Video 003 progress: chronological footage discovery, chosen-solitude packaging research/shortlist, 1,000-view 14-day hypothesis, narrative direction, editor brief, Codex V1 and Frame.io V1 review completed. V1 was strong overall; user liked zooms and cuts. V2 commissioned with CSV; main outstanding items roadmap/foreshadowing, music issues and Trader Joe’s receipt price overlays (receipt in footage folder). Codex is controlling Premiere; V2 return not confirmed. Next pass color grade, dialogue enhancement, audio balance, final privacy/creative QC. Packaging shortlist: A: i spent saturday alone (on purpose) / PARTY OF 1 or i’m getting a little too comfortable being alone / BY CHOICE; B: i had one job today (do nothing); C: i live alone and it shows / NO RULES. No final title selected. Chosen solitude, two-brain-cells humor and sincere character moments; no self-help arc. Shorts pilot approved starting with Video 003; two candidate slots only, no clips selected or edits completed. Review V002 due Jan 3. Keep long-form publication independent of Shorts."
     }
   ]
 }
