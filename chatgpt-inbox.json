@@ -773,6 +773,20 @@
         "notes": "Use locked long-form or original footage. Select one complete setup, development and payoff with context understandable to Diana. Supply source timestamps, title and first-frame candidates before editing. After creator approval fully edit in 9:16, reframe intentionally, use readable accurate captions, quicker cuts and selectively more VFX, preserve real reactions and pauses when funny, keep dialogue clear and audio balanced, verify privacy and export. No arbitrary duration target, generic trend treatment, invented footage or unnecessary filler. Use authorized assets only. Review first frame, clarity, payoff, captions, mobile framing and sound before publishing. Record parent link and separate Shorts metrics when available."
       },
       "images": []
+    },
+    {
+      "id": "video-004-vision-board-2026-12-28",
+      "collection": "videos",
+      "entry": {
+        "title": "004 — Making my 2027 vision board (potential)",
+        "status": "Idea",
+        "priority": "Next",
+        "feasibility": "Planned",
+        "footage": "None",
+        "packaging": "",
+        "notes": "Potential Video 004/100, planned but not filmed. Actual activity: make a 2027 vision board in Photoshop, select/list the things going on the board and explain why, print the images/design, then physically assemble the board. The overarching story is completion of the board, with a tangible finished-board reveal. Packaging first: explore a personality-led, funny analytical commentary/screen-recording angle inspired by beeanika’s “critically analyzing the breakup text i received yesterday” (user-selected title and possible thumbnail reference), not a breakup story, tutorial or generic motivational advice. Distinct concepts and evidence belong in the dedicated Video 004 Packaging sheet tab; no final title, thumbnail, shooting date or edit commissioned. Use only the planned real task and truthful commentary."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
@@ -1205,6 +1219,13 @@
         9
       ],
       "note": "2026-12-24 — Release reconciliation: Video 001 published Dec 4; production completion was confirmed when scheduled Dec 3. Post-analysis is separate."
+    },
+    {
+      "id": "video-004-vision-board-idea-2026-12-28",
+      "videoTitle": "004 — Making my 2027 vision board (potential)",
+      "videoInboxId": "video-004-vision-board-2026-12-28",
+      "next": "Research and develop distinct personality-led packages before filming; establish the viewer promise and finished-board payoff. Keep the existing Video 003 workflow active.",
+      "note": "2026-12-28 — User nominated making their physical 2027 vision board as a potential Video 004. Concept only: no footage, production step or selected packaging confirmed."
     }
   ]
 }
