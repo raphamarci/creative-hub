@@ -1262,6 +1262,24 @@
       "status": "Editing",
       "next": "Manual trim and pacing, color grading and audio balance checks; then final QC, packaging and publication. Shorts deferred until next session.",
       "note": "2026-12-29 — V3 reviewed and approved as sufficient for manual finishing. Runtime approximately 9 minutes; user intends to shorten manually and check technical grading/audio balance during tonight's hour. Final story lock and technical QC not confirmed."
+    },
+    {
+      "id": "video-003-manual-pass-shorts-produced-2026-12-29",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "status": "Editing",
+      "shorts": [
+        {
+          "status": "Review",
+          "story": "i know exactly one thing about mission impossible — Codex edit produced; review and music clearance pending."
+        },
+        {
+          "status": "Review",
+          "story": "Why I'm forced to put cookies in a bowl. — Codex edit produced; review and revisions pending."
+        }
+      ],
+      "next": "Further manual shortening, audio balance, final grade check, privacy QC, final packaging, export/upload/schedule. Review both Shorts separately.",
+      "note": "2026-12-29 8:43 PM — User completed initial manual pass; further shortening needed, audio balance outstanding, grade likely fine but recheck, privacy check pending. Codex produced both approved Shorts independently; user approval of outputs not confirmed. Final packaging selection pending. No final runtime confirmed."
     }
   ]
 }
