@@ -331,7 +331,12 @@ function hubTrackerTitle(v){return ['Scheduled','Published'].includes(v.status)?
 function libraryRows(k){let rows=data[k].filter(r=>(!query||Object.values(r).join(' ').toLowerCase().includes(query.toLowerCase()))&&(filter==='All'||(k==='music'?(r.usage||'Not used')===filter:r.feasibility===filter)));const pref=libraryPrefs(k);if(pref.sort!=='default'){rows=[...rows].sort((a,b)=>{const av=k==='videos'&&pref.sort==='title'?hubTrackerTitle(a):String(a[pref.sort]??''),bv=k==='videos'&&pref.sort==='title'?hubTrackerTitle(b):String(b[pref.sort]??'');const cmp=av.localeCompare(bv,undefined,{numeric:true,sensitivity:'base'});return pref.direction==='desc'?-cmp:cmp})}return rows}
 function libraryContent(k,rows){if(k==='music')return libraryPrefs(k).mode==='table'?musicTable(rows):genericCards(k,rows);const cols=schema[k].filter(x=>x[0]!=='notes'&&!(k==='videos'&&x[0]==='packaging'));return libraryPrefs(k).mode==='table'?table(k,rows,cols):k==='packaging'?packagingCards(rows):k==='shots'?shotCards(rows):k==='editing'?editingCards(rows):genericCards(k,rows)}
 function conceptVisual(k,r){if(!['playbook','epilogue','philosophy'].includes(k))return '';let t=r.title;let v=k==='epilogue'?'▶　···　✦':k==='philosophy'?'▤':t.includes('tracking')?'<span style="letter-spacing:-3px">weeeeeeee</span>　<span style="letter-spacing:4px">weeee</span>':t.includes('typography')?'W e ₑ ₑ':t.includes('Kerning')?'AV　 A V':t.includes('Emotional')?'♡':t.includes('composition')?'◎':'◇';return `<div class="visual-diagram">${v}</div>`}
+function hubV004ProductionLink(v){
+ if(!v||!(v.inboxId==='video-004-vision-board-2026-12-28'||/^004\s*[—–-]\s*Making my 2027 vision board/i.test(String(v.title||''))))return '';
+ return '<p class="tracker-note-preview"><a href="https://chatgpt.com/space/page_9a99e4ce10c08191984e3d0107cc71e3" target="_blank" rel="noopener noreferrer"><b>V004 production document</b> ↗</a></p>';
+}
 function hubTrackerReview(v){
+ const productionLink=hubV004ProductionLink(v);
  const pr=data.workflow?.projects?.[String(v.id)]?.postReview||{};
  const fields=hubPostReviewFields.map(([k,label])=>[k,label]);
  const actions=Array.isArray(pr.actions)?pr.actions.filter(x=>String(x||'').trim()):[];
@@ -340,8 +345,8 @@ function hubTrackerReview(v){
  const date=typeof pr.reviewedOn==='string'&&pr.reviewedOn;
  const packages=Array.isArray(v.launchPackages)?v.launchPackages:[];
  const w=data.workflow?.projects?.[String(v.id)]||{},h=w.hypothesis||{},shorts=w.shorts||[];
- if(!has&&!due&&!packages.length&&!h.views&&!shorts.length)return '';
- return '<div class="tracker-notes tracker-review"><div class="tracker-note-preview">'+(due?'<p><b>Review due:</b> '+esc(due)+'</p>':'')+(h.views?'<p><b>14-day expectation:</b> '+esc(h.views)+'</p>':'')+(shorts.length?'<details><summary>Shorts ('+shorts.length+')</summary><ul>'+shorts.map((x,i)=>'<li>'+esc('Short '+(i+1)+' · '+(x.status||'Discovery')+(x.title?' — '+x.title:''))+'</li>').join('')+'</ul></details>':'')+(has?'<details open><summary><b>Post-upload findings'+(date?' · '+esc(date):'')+'</b></summary>'+fields.filter(([k])=>String(pr[k]||'').trim()).map(([k,label])=>'<div class="tracker-note-section"><b>'+esc(label)+'</b><div>'+esc(pr[k])+'</div></div>').join('')+(actions.length?'<div class="tracker-note-section"><b>Actions for next upload</b><ol>'+actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'</details>':'')+(packages.length?'<details><summary>Launch packaging options</summary><ul>'+packages.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
+ if(!has&&!due&&!packages.length&&!h.views&&!shorts.length)return productionLink;
+ return productionLink+'<div class="tracker-notes tracker-review"><div class="tracker-note-preview">'+(due?'<p><b>Review due:</b> '+esc(due)+'</p>':'')+(h.views?'<p><b>14-day expectation:</b> '+esc(h.views)+'</p>':'')+(shorts.length?'<details><summary>Shorts ('+shorts.length+')</summary><ul>'+shorts.map((x,i)=>'<li>'+esc('Short '+(i+1)+' · '+(x.status||'Discovery')+(x.title?' — '+x.title:''))+'</li>').join('')+'</ul></details>':'')+(has?'<details open><summary><b>Post-upload findings'+(date?' · '+esc(date):'')+'</b></summary>'+fields.filter(([k])=>String(pr[k]||'').trim()).map(([k,label])=>'<div class="tracker-note-section"><b>'+esc(label)+'</b><div>'+esc(pr[k])+'</div></div>').join('')+(actions.length?'<div class="tracker-note-section"><b>Actions for next upload</b><ol>'+actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':'')+'</details>':'')+(packages.length?'<details><summary>Launch packaging options</summary><ul>'+packages.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
 }
 function hubTrackerNotes(raw){
  const notes=String(raw||'').trim();if(!notes)return '';
@@ -880,7 +885,7 @@ workflow=function(){
  if(!v)return html;
  const entries=(hubPriorityFeed||[]).filter(u=>(v.inboxId&&u.videoInboxId===v.inboxId)||String(u.videoTitle||'').trim().toLowerCase()===String(v.title||'').trim().toLowerCase()).slice().reverse();
  const cards=entries.map(u=>'<p>'+esc(u.note||u.next||'')+'</p>').join('');
- return html+hubHypothesisPanel(activeWorkflow())+hubShortsPanel(activeWorkflow())+'<section class="panel section"><details><summary>Episode history ('+entries.length+')</summary>'+(cards||'<p class="muted">No dated inbox notes for this episode.</p>')+(v.notes?'<details><summary>All saved project notes</summary><p>'+esc(v.notes)+'</p></details>':'')+'</details></section>';
+ return html+hubV004ProductionLink(v)+hubHypothesisPanel(activeWorkflow())+hubShortsPanel(activeWorkflow())+'<section class="panel section"><details><summary>Episode history ('+entries.length+')</summary>'+(cards||'<p class="muted">No dated inbox notes for this episode.</p>')+(v.notes?'<details><summary>All saved project notes</summary><p>'+esc(v.notes)+'</p></details>':'')+'</details></section>';
 };
 function pilotHydrate(){
  const cards=[...document.querySelectorAll('[data-pilot-key]')];
