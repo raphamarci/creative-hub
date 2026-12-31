@@ -1296,6 +1296,15 @@
       "runtime": "~8:00",
       "next": "Audio balance, final playback/export, final packaging and scheduling; Shorts review pending.",
       "note": "Dec 30: V04 manual project pacing pass complete; runtime almost 8 minutes. Color grade and privacy checks approved by user. Audio balance next."
+    },
+    {
+      "id": "video-003-audio-complete-2026-12-30",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "status": "Editing",
+      "runtime": "~8:00",
+      "next": "Dec 31: open V04 project, final playback/QC, export and final packaging selection. Jan 1 scheduling provisional. Shorts review pending.",
+      "note": "Dec 30: user confirmed audio balance complete; pacing, color and privacy previously approved. Manual editing complete pending final playback/QC. Final packaging deferred to Dec 31."
     }
   ]
 }
