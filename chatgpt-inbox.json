@@ -1305,6 +1305,13 @@
       "runtime": "~8:00",
       "next": "Dec 31: open V04 project, final playback/QC, export and final packaging selection. Jan 1 scheduling provisional. Shorts review pending.",
       "note": "Dec 30: user confirmed audio balance complete; pacing, color and privacy previously approved. Manual editing complete pending final playback/QC. Final packaging deferred to Dec 31."
+    },
+    {
+      "id": "video-003-export-upload-2026-12-31",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "next": "Finalize packaging, verify YouTube upload, configure A/B test and schedule. Review Codex gap analysis separately.",
+      "note": "Dec 31: final export completed per user; YouTube upload underway, packaging selection underway, final export supplied to Codex for V3-to-final gap analysis. Scheduling not confirmed; Shorts review remains pending."
     }
   ]
 }
