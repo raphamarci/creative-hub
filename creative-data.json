@@ -1445,6 +1445,12 @@
   ],
   "editing": [
     {
+      "id": 37,
+      "title": "Confirm aspect ratio and export dimensions before editing",
+      "category": "Technical preflight",
+      "notes": "Before starting each vlog, ask Raph to confirm the intended aspect ratio. Options: 16:9 widescreen (1920 × 1080 or 3840 × 2160), 4:3 diary framing (1920 × 1440), or true 1:1 square only if specifically requested. Confirm sequence dimensions and export settings in Premiere before assembly; do not silently inherit the source clip or prior vlog format. Check reframing/crops and unintended black bars. V002 was 3840 × 2160; V003 was 1920 × 1440. Do not reformat a finished export without Raph’s approval."
+    },
+    {
       "title": "Thanksgiving — Film Noir Transition",
       "category": "Genre parody / location transitions",
       "notes": "User idea Nov 27: if Thanksgiving vlog contains a rainy location-change montage, dramatize it in black and white with noir-style voiceover. Deadpan contrast between mundane commute and serious detective narration. Optional treatment: high contrast, rain and transit B-roll, melancholic jazz, abrupt return to color and normal audio. Example VO: The city was cold. The streets were unforgiving. I had somewhere to be, and the MTA had other plans. My mission was simple: eat turkey. Suggested 10–20 seconds, not fixed. Conditional idea, not confirmed footage or required edit.",
