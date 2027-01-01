@@ -797,6 +797,16 @@
         "notes": "V003 music approved overall. Starting V004, creator wants to rely less on video game music and diversify music selection; no retroactive V003 changes required."
       },
       "images": []
+    },
+    {
+      "id": "video-003-gap-analysis-2026-12-31-playbook",
+      "collection": "philosophy",
+      "entry": {
+        "title": "V003 gap analysis — remove explanations, preserve character",
+        "category": "Editing direction",
+        "notes": "V3 9:47.26 → final V04 7:08.52 (27% reduction; 17 complete shots removed; surviving scene order preserved). Bed 19.52→5.24s; gym 19.56→12.52s; family photo 51.36→35.98s; loudness −17.9→−18.5 LUFS. Remove redundant exposition before reactions; preserve developing sequences (42.54s theater run), cookie hesitation and escalation, genuine family interaction; select strongest reaction; reach physical payoff sooner. Eight additional audio leads; selective reaction crops, stronger park color, less music/SFX. Coraline reflection removal subjective, not a universal rule. Two single black frames reported at 05:03.10 and 07:08.50; flag final export QC. Explicit 16:9 vs 4:3 preflight every vlog; diversify music, intentional silence, J-cuts and comedic hard cuts. Codex reports local playbook and AGENTS.md updated. Report: V:/Action6/NYC_Diary/AI_Editing/Video_003/Reviews/Final_gap/V003_gap.html."
+      },
+      "images": []
     }
   ],
   "workflowUpdates": [
@@ -1323,6 +1333,13 @@
       ],
       "next": "Finalize packaging and A/B test; review Codex gap analysis and both Shorts. Two-week post-publication review Jan 15.",
       "note": "Dec 31 8:25 PM EST: user confirmed V003 scheduled Jan 1 2027 at 4:15 PM EST, no YouTube copyright issues. Count as completed (3/100). Final packaging still underway; A/B test unconfirmed."
+    },
+    {
+      "id": "video-003-gap-analysis-2026-12-31",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "runtime": "7:08.52",
+      "note": "V3 9:47.26 → final V04 7:08.52 (27% reduction; 17 complete shots removed; surviving scene order preserved). Bed 19.52→5.24s; gym 19.56→12.52s; family photo 51.36→35.98s; loudness −17.9→−18.5 LUFS. Remove redundant exposition before reactions; preserve developing sequences (42.54s theater run), cookie hesitation and escalation, genuine family interaction; select strongest reaction; reach physical payoff sooner. Eight additional audio leads; selective reaction crops, stronger park color, less music/SFX. Coraline reflection removal subjective, not a universal rule. Two single black frames reported at 05:03.10 and 07:08.50; flag final export QC. Explicit 16:9 vs 4:3 preflight every vlog; diversify music, intentional silence, J-cuts and comedic hard cuts. Codex reports local playbook and AGENTS.md updated. Report: V:/Action6/NYC_Diary/AI_Editing/Video_003/Reviews/Final_gap/V003_gap.html."
     }
   ]
 }
