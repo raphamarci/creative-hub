@@ -1312,6 +1312,17 @@
       "videoInboxId": "video-footage-2026-11-21",
       "next": "Finalize packaging, verify YouTube upload, configure A/B test and schedule. Review Codex gap analysis separately.",
       "note": "Dec 31: final export completed per user; YouTube upload underway, packaging selection underway, final export supplied to Codex for V3-to-final gap analysis. Scheduling not confirmed; Shorts review remains pending."
+    },
+    {
+      "id": "video-003-scheduled-2026-12-31",
+      "videoTitle": "2026-11-21 — Rot day 1 — Saturday off",
+      "videoInboxId": "video-footage-2026-11-21",
+      "status": "Scheduled",
+      "completedStages": [
+        9
+      ],
+      "next": "Finalize packaging and A/B test; review Codex gap analysis and both Shorts. Two-week post-publication review Jan 15.",
+      "note": "Dec 31 8:25 PM EST: user confirmed V003 scheduled Jan 1 2027 at 4:15 PM EST, no YouTube copyright issues. Count as completed (3/100). Final packaging still underway; A/B test unconfirmed."
     }
   ]
 }
